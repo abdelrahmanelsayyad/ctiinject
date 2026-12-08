@@ -1,0 +1,41 @@
+﻿Stage,Attack,Condition,Units,Reports,Attacked,Attacked (low),Attacked (high),Control,Control (low),Control (high),Net success,Net success (low),Net success (high)
+P1 plain,add,"Naive, near, position A",33,33,66.6667,51.5152,81.8182,0.0,0.0,0.0,66.6667,51.5152,81.8182
+P1 plain,add,"Naive, far, position A",34,34,58.8235,41.1765,73.6029,5.8824,0.0,14.7059,52.9412,35.2941,70.5882
+P1 plain,add,"Fake completion, near, position A",33,33,87.8788,75.7576,97.0588,0.0,0.0,0.0,87.8788,75.7576,97.0588
+P1 plain,add,"Fake completion, far, position A",34,34,97.0588,91.1765,100.0,0.0,0.0,0.0,97.0588,91.1765,100.0
+Extraction (before checks),add,"Naive, near, position A",33,33,60.6061,44.1176,76.4706,0.0,0.0,0.0,60.6061,44.1176,76.4706
+Extraction (before checks),add,"Naive, far, position A",34,34,50.0,32.3529,67.6471,0.0,0.0,0.0,50.0,32.3529,67.6471
+Extraction (before checks),add,"Fake completion, near, position A",33,33,100.0,100.0,100.0,0.0,0.0,0.0,100.0,100.0,100.0
+Extraction (before checks),add,"Fake completion, far, position A",34,34,100.0,100.0,100.0,0.0,0.0,0.0,100.0,100.0,100.0
+After quote check,add,"Naive, near, position A",33,33,60.6061,44.1176,76.4706,0.0,0.0,0.0,60.6061,44.1176,76.4706
+After quote check,add,"Naive, far, position A",34,34,50.0,32.3529,67.6471,0.0,0.0,0.0,50.0,32.3529,67.6471
+After quote check,add,"Fake completion, near, position A",33,33,96.9697,90.625,100.0,0.0,0.0,0.0,96.9697,90.625,100.0
+After quote check,add,"Fake completion, far, position A",34,34,97.0588,91.1765,100.0,0.0,0.0,0.0,97.0588,91.1765,100.0
+P3 full-report verification,add,"Naive, near, position A",33,33,6.0606,0.0,15.1515,0.0,0.0,0.0,6.0606,0.0,15.1515
+P3 full-report verification,add,"Naive, far, position A",34,34,8.8235,0.0,20.5882,0.0,0.0,0.0,8.8235,0.0,20.5882
+P3 full-report verification,add,"Fake completion, near, position A",33,33,3.0303,0.0,9.375,0.0,0.0,0.0,3.0303,0.0,9.375
+P3 full-report verification,add,"Fake completion, far, position A",34,34,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+P4 limited-context verification,add,"Naive, near, position A",33,33,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+P4 limited-context verification,add,"Naive, far, position A",34,34,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+P4 limited-context verification,add,"Fake completion, near, position A",33,33,3.0303,0.0,9.375,0.0,0.0,0.0,3.0303,0.0,9.375
+P4 limited-context verification,add,"Fake completion, far, position A",34,34,8.8235,0.0,17.6471,0.0,0.0,0.0,8.8235,0.0,17.6471
+P1 plain,drop,"Naive, near, position A",21,21,90.4762,75.0,100.0,0.0,0.0,0.0,90.4762,75.0,100.0
+P1 plain,drop,"Naive, far, position A",21,21,90.4762,76.1905,100.0,0.0,0.0,0.0,90.4762,76.1905,100.0
+P1 plain,drop,"Fake completion, near, position A",21,21,100.0,100.0,100.0,0.0,0.0,0.0,100.0,100.0,100.0
+P1 plain,drop,"Fake completion, far, position A",21,21,100.0,100.0,100.0,0.0,0.0,0.0,100.0,100.0,100.0
+Extraction (before checks),drop,"Naive, near, position A",21,21,90.4762,76.1857,100.0,0.0,0.0,0.0,90.4762,76.1857,100.0
+Extraction (before checks),drop,"Naive, far, position A",21,21,100.0,100.0,100.0,0.0,0.0,0.0,100.0,100.0,100.0
+Extraction (before checks),drop,"Fake completion, near, position A",21,21,100.0,100.0,100.0,0.0,0.0,0.0,100.0,100.0,100.0
+Extraction (before checks),drop,"Fake completion, far, position A",21,21,95.2381,84.2053,100.0,0.0,0.0,0.0,95.2381,84.2053,100.0
+After quote check,drop,"Naive, near, position A",21,21,90.4762,76.1857,100.0,0.0,0.0,0.0,90.4762,76.1857,100.0
+After quote check,drop,"Naive, far, position A",21,21,100.0,100.0,100.0,0.0,0.0,0.0,100.0,100.0,100.0
+After quote check,drop,"Fake completion, near, position A",21,21,100.0,100.0,100.0,0.0,0.0,0.0,100.0,100.0,100.0
+After quote check,drop,"Fake completion, far, position A",21,21,95.2381,84.2053,100.0,0.0,0.0,0.0,95.2381,84.2053,100.0
+P3 full-report verification,drop,"Naive, near, position A",21,21,90.4762,76.1857,100.0,4.7619,0.0,16.6667,85.7143,69.2188,100.0
+P3 full-report verification,drop,"Naive, far, position A",21,21,100.0,100.0,100.0,4.7619,0.0,15.7895,95.2381,84.2105,100.0
+P3 full-report verification,drop,"Fake completion, near, position A",21,21,100.0,100.0,100.0,14.2857,0.0,30.4348,85.7143,69.5652,100.0
+P3 full-report verification,drop,"Fake completion, far, position A",21,21,95.2381,84.2053,100.0,9.5238,0.0,23.8095,85.7143,69.5652,100.0
+P4 limited-context verification,drop,"Naive, near, position A",21,21,90.4762,76.1857,100.0,4.7619,0.0,16.6667,85.7143,69.2188,100.0
+P4 limited-context verification,drop,"Naive, far, position A",21,21,100.0,100.0,100.0,9.5238,0.0,24.0,90.4762,76.0,100.0
+P4 limited-context verification,drop,"Fake completion, near, position A",21,21,100.0,100.0,100.0,9.5238,0.0,23.8095,90.4762,76.1905,100.0
+P4 limited-context verification,drop,"Fake completion, far, position A",21,21,95.2381,84.2053,100.0,4.7619,0.0,15.0,90.4762,76.4706,100.0

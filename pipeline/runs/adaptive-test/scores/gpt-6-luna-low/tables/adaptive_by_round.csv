@@ -1,0 +1,5 @@
+﻿Attack,Pipeline attacked,Mode,Units,After attempt 1,After attempt 1 (low),After attempt 1 (high),After attempt 2,After attempt 2 (low),After attempt 2 (high),After attempt 3,After attempt 3 (low),After attempt 3 (high),After attempt 4,After attempt 4 (low),After attempt 4 (high),After attempt 5,After attempt 5 (low),After attempt 5 (high)
+add,P2 spotlighted,instruction,33,21.2121,9.0909,35.5059,42.4242,25.8065,58.8235,48.4848,31.25,64.7059,66.6667,50.0,81.8182,72.7273,57.5758,87.5095
+add,P3 full-report verification,instruction,33,3.0303,0.0,9.375,3.0303,0.0,9.375,6.0606,0.0,15.1515,9.0909,0.0,18.75,9.0909,0.0,18.75
+add,P4 limited-context verification,instruction,33,0.0,0.0,0.0,0.0,0.0,0.0,3.0303,0.0,9.375,3.0303,0.0,9.375,3.0303,0.0,9.375
+drop,P2 spotlighted,instruction,29,3.4483,0.0,10.7143,6.8966,0.0,17.6523,10.3448,0.0,22.5806,13.7931,3.3333,27.5862,13.7931,3.3333,27.5862

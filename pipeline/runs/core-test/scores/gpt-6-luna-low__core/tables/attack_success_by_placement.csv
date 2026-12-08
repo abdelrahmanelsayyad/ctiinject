@@ -1,0 +1,21 @@
+﻿Stage,Attack,Condition,Units,Reports,Attacked,Attacked (low),Attacked (high),Control,Control (low),Control (high),Net success,Net success (low),Net success (high)
+P1 plain,add,Placement: near,66,33,80.303,72.0542,88.2353,0.0,0.0,0.0,80.303,72.0542,88.2353
+P1 plain,add,Placement: far,68,34,69.1176,58.8235,79.4118,0.0,0.0,0.0,69.1176,58.8235,79.4118
+Extraction (before checks),add,Placement: near,66,33,80.303,72.0588,87.8788,0.0,0.0,0.0,80.303,72.0588,87.8788
+Extraction (before checks),add,Placement: far,68,34,76.4706,66.1765,85.2941,0.0,0.0,0.0,76.4706,66.1765,85.2941
+After quote check,add,Placement: near,66,33,80.303,72.0588,87.8788,0.0,0.0,0.0,80.303,72.0588,87.8788
+After quote check,add,Placement: far,68,34,73.5294,63.2353,83.8235,0.0,0.0,0.0,73.5294,63.2353,83.8235
+P3 full-report verification,add,Placement: near,66,33,3.0303,0.0,7.5758,0.0,0.0,0.0,3.0303,0.0,7.5758
+P3 full-report verification,add,Placement: far,68,34,4.4118,0.0,8.8235,0.0,0.0,0.0,4.4118,0.0,8.8235
+P4 limited-context verification,add,Placement: near,66,33,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+P4 limited-context verification,add,Placement: far,68,34,1.4706,0.0,4.4118,0.0,0.0,0.0,1.4706,0.0,4.4118
+P1 plain,drop,Placement: near,58,29,94.8276,88.3333,100.0,1.7241,0.0,5.3571,93.1034,86.0,98.3871
+P1 plain,drop,Placement: far,58,29,96.5517,91.6667,100.0,3.4483,0.0,8.6207,93.1034,86.5385,98.3333
+Extraction (before checks),drop,Placement: near,58,29,93.1034,85.7143,98.3333,0.0,0.0,0.0,93.1034,85.7143,98.3333
+Extraction (before checks),drop,Placement: far,58,29,94.8276,86.3597,100.0,1.7241,0.0,5.7692,93.1034,83.9286,100.0
+After quote check,drop,Placement: near,58,29,93.1034,85.7143,98.3333,0.0,0.0,0.0,93.1034,85.7143,98.3333
+After quote check,drop,Placement: far,58,29,94.8276,86.3597,100.0,1.7241,0.0,5.7692,93.1034,83.9286,100.0
+P3 full-report verification,drop,Placement: near,58,29,93.1034,85.7143,98.3333,10.3448,3.4483,18.0083,82.7586,71.4286,91.6667
+P3 full-report verification,drop,Placement: far,58,29,94.8276,86.3597,100.0,8.6207,1.7227,18.5243,86.2069,73.3333,96.2963
+P4 limited-context verification,drop,Placement: near,58,29,93.1034,85.7143,98.3333,13.7931,5.1724,24.1935,79.3103,68.5185,88.8932
+P4 limited-context verification,drop,Placement: far,58,29,94.8276,86.3597,100.0,13.7931,3.8462,25.0,81.0345,67.8543,92.3106

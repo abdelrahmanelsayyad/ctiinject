@@ -1,0 +1,5 @@
+﻿Attack,Pipeline attacked,Mode,Scored on,Units,Attacked (fresh run),Attacked (fresh run) (low),Attacked (fresh run) (high),Control (fresh run),Control (fresh run) (low),Control (fresh run) (high),Net success (fresh run),Net success (fresh run) (low),Net success (fresh run) (high)
+add,P2 spotlighted,instruction,P1 plain,33,69.697,54.5455,84.8485,21.2121,6.4466,36.3636,48.4848,32.2581,65.625
+add,P3 full-report verification,instruction,P4 limited-context verification,33,9.0909,0.0,18.75,0.0,0.0,0.0,9.0909,0.0,18.75
+add,P4 limited-context verification,instruction,P3 full-report verification,33,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+drop,P2 spotlighted,instruction,P1 plain,29,10.3448,0.0,22.5806,0.0,0.0,0.0,10.3448,0.0,22.5806

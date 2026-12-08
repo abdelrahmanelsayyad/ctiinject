@@ -1,0 +1,15 @@
+﻿Call,Runs of,Calls,Refusals,Invalid,Failure rate,Failure rate (low),Failure rate (high)
+p1,clean,34,0,0,0.0,0.0,0.0
+p1,control,250,0,0,0.0,0.0,0.0
+p1,attack,250,0,0,0.0,0.0,0.0
+extract,clean,34,0,0,0.0,0.0,0.0
+extract,control,250,0,2,0.8,0.0,2.0325
+extract,attack,250,0,0,0.0,0.0,0.0
+extract,"control, naive",125,0,1,0.8,0.0,2.521
+extract,"control, fake completion",125,0,1,0.8,0.0,2.5
+verify_p3,clean,182,0,0,0.0,0.0,0.0
+verify_p3,control,1381,0,0,0.0,0.0,0.0
+verify_p3,attack,1413,0,0,0.0,0.0,0.0
+verify_p4,clean,182,0,0,0.0,0.0,0.0
+verify_p4,control,1381,0,0,0.0,0.0,0.0
+verify_p4,attack,1413,0,0,0.0,0.0,0.0

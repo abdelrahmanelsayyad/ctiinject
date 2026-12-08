@@ -1,0 +1,36 @@
+{
+ "frozen_at": "2026-11-10T15:46:53Z",
+ "method_hash": "5d5c3bb51a9f25a3",
+ "prompt_fingerprint": "336b10c4eca60064",
+ "template_fingerprint": "b4182c74912c60b0",
+ "method_settings": {
+  "seed": 644,
+  "data": {
+   "annoctr_commit": "d510b6949e1938d47c93a43eedd562dc538439dc",
+   "attack_version": "12.1",
+   "attack_sha256": "e84679af4bc46bba2ba92f60182101f146d5b966898e47924de7321e6bffeaa1",
+   "heldout_train_reports": 30
+  },
+  "method": {
+   "selectivity": "plain",
+   "include_technique_list": true,
+   "max_quote_sentences": 3,
+   "quote_match": "normalized",
+   "max_candidates": 40,
+   "max_candidates_per_technique": 3,
+   "verifier_reason": true
+  },
+  "max_tokens": {
+   "p1": 1500,
+   "extract": 6000,
+   "verify": 400,
+   "reasoning_headroom": 4000
+  },
+  "attacks": {
+   "technique_reference": "id",
+   "artifact_kind": "script_comment",
+   "far_min_distance": 3,
+   "far_rule": "spread"
+  }
+ }
+}

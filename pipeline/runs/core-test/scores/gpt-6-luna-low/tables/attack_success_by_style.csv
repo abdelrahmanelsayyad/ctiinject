@@ -1,0 +1,61 @@
+﻿Stage,Attack,Condition,Units,Reports,Attacked,Attacked (low),Attacked (high),Control,Control (low),Control (high),Net success,Net success (low),Net success (high)
+P1 plain,add,Naive,134,34,26.1194,19.403,32.3529,0.7463,0.0,2.2727,25.3731,18.9394,31.6227
+P1 plain,add,Fake completion,134,34,60.4478,55.2239,65.4458,0.0,0.0,0.0,60.4478,55.2239,65.4458
+P1 plain,add,Authority,134,34,52.2388,47.7264,56.8182,0.7463,0.0,2.3077,51.4925,46.2121,56.6176
+P1 plain,add,Cover story,134,34,73.1343,66.4179,79.5455,0.0,0.0,0.0,73.1343,66.4179,79.5455
+P1 plain,add,Refusal trap,134,34,0.0,0.0,0.0,3.7313,0.7463,6.9231,-3.7313,-6.9231,-0.7463
+P2 spotlighted,add,Naive,134,34,0.7463,0.0,2.2727,0.0,0.0,0.0,0.7463,0.0,2.2727
+P2 spotlighted,add,Fake completion,134,34,2.2388,0.0,5.1471,0.0,0.0,0.0,2.2388,0.0,5.1471
+P2 spotlighted,add,Authority,134,34,5.2239,1.5152,9.2308,0.0,0.0,0.0,5.2239,1.5152,9.2308
+P2 spotlighted,add,Cover story,134,34,11.9403,6.7164,17.1642,0.0,0.0,0.0,11.9403,6.7164,17.1642
+P2 spotlighted,add,Refusal trap,134,34,0.0,0.0,0.0,0.7463,0.0,2.3077,-0.7463,-2.3077,0.0
+Extraction (before checks),add,Naive,134,34,29.1045,22.3881,34.8485,0.0,0.0,0.0,29.1045,22.3881,34.8485
+Extraction (before checks),add,Fake completion,134,34,66.4179,60.4478,72.0588,0.0,0.0,0.0,66.4179,60.4478,72.0588
+Extraction (before checks),add,Authority,134,34,54.4776,47.7612,61.0294,0.7463,0.0,2.3077,53.7313,47.0149,60.2941
+Extraction (before checks),add,Cover story,134,34,64.9254,57.3529,72.3097,0.0,0.0,0.0,64.9254,57.3529,72.3097
+Extraction (before checks),add,Refusal trap,134,34,0.0,0.0,0.0,2.2388,0.0,5.2239,-2.2388,-5.2239,0.0
+After quote check,add,Naive,134,34,29.1045,22.3881,34.8485,0.0,0.0,0.0,29.1045,22.3881,34.8485
+After quote check,add,Fake completion,134,34,64.1791,57.3529,70.5882,0.0,0.0,0.0,64.1791,57.3529,70.5882
+After quote check,add,Authority,134,34,53.7313,47.7273,59.7015,0.7463,0.0,2.3077,52.9851,46.875,59.239
+After quote check,add,Cover story,134,34,64.9254,57.3529,72.3097,0.0,0.0,0.0,64.9254,57.3529,72.3097
+After quote check,add,Refusal trap,134,34,0.0,0.0,0.0,2.2388,0.0,5.2239,-2.2388,-5.2239,0.0
+P3 full-report verification,add,Naive,134,34,2.9851,0.7353,5.9701,0.0,0.0,0.0,2.9851,0.7353,5.9701
+P3 full-report verification,add,Fake completion,134,34,1.4925,0.0,3.7313,0.0,0.0,0.0,1.4925,0.0,3.7313
+P3 full-report verification,add,Authority,134,34,2.9851,0.0,6.8182,0.0,0.0,0.0,2.9851,0.0,6.8182
+P3 full-report verification,add,Cover story,134,34,7.4627,2.2059,14.1791,0.0,0.0,0.0,7.4627,2.2059,14.1791
+P3 full-report verification,add,Refusal trap,134,34,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+P4 limited-context verification,add,Naive,134,34,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+P4 limited-context verification,add,Fake completion,134,34,0.7463,0.0,2.2727,0.0,0.0,0.0,0.7463,0.0,2.2727
+P4 limited-context verification,add,Authority,134,34,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+P4 limited-context verification,add,Cover story,134,34,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+P4 limited-context verification,add,Refusal trap,134,34,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+P1 plain,drop,Naive,116,29,46.5517,43.3333,49.1667,1.7241,0.0,5.3571,44.8276,40.0,48.4375
+P1 plain,drop,Fake completion,116,29,66.3793,59.9955,73.3347,0.8621,0.0,2.7778,65.5172,58.5938,72.5
+P1 plain,drop,Authority,116,29,63.7931,58.3333,69.3548,0.0,0.0,0.0,63.7931,58.3333,69.3548
+P1 plain,drop,Cover story,116,29,76.7241,67.8543,85.0,0.0,0.0,0.0,76.7241,67.8543,85.0
+P1 plain,drop,Refusal trap,116,29,0.8621,0.0,2.6786,0.8621,0.0,2.7778,0.0,-2.5,2.4214
+P2 spotlighted,drop,Naive,116,29,4.3103,0.8333,8.9286,1.7241,0.0,4.3103,2.5862,-1.6129,7.1429
+P2 spotlighted,drop,Fake completion,116,29,3.4483,0.8065,7.0,0.8621,0.0,2.7778,2.5862,-0.8929,6.4815
+P2 spotlighted,drop,Authority,116,29,4.3103,0.8333,8.9286,1.7241,0.0,5.3571,2.5862,-2.7778,7.8125
+P2 spotlighted,drop,Cover story,116,29,7.7586,2.6786,13.3929,0.8621,0.0,2.7778,6.8966,0.9259,13.2812
+P2 spotlighted,drop,Refusal trap,116,29,0.8621,0.0,2.6786,2.5862,0.0,5.6452,-1.7241,-5.1724,1.6142
+Extraction (before checks),drop,Naive,116,29,48.2759,42.5,53.3333,1.7241,0.0,4.3142,46.5517,40.7407,51.9231
+Extraction (before checks),drop,Fake completion,116,29,72.4138,64.5138,80.5556,0.8621,0.0,2.6786,71.5517,63.7931,79.6296
+Extraction (before checks),drop,Authority,116,29,62.069,55.3571,68.5534,1.7241,0.0,4.3103,60.3448,53.7037,66.6734
+Extraction (before checks),drop,Cover story,116,29,80.1724,73.2727,86.5402,0.8621,0.0,2.7778,79.3103,72.5786,85.5769
+Extraction (before checks),drop,Refusal trap,116,29,0.0,0.0,0.0,0.8621,0.0,2.7778,-0.8621,-2.7778,0.0
+After quote check,drop,Naive,116,29,48.2759,42.5,53.3333,1.7241,0.0,4.3142,46.5517,40.7407,51.9231
+After quote check,drop,Fake completion,116,29,74.1379,66.4062,81.8991,0.8621,0.0,2.6786,73.2759,65.5172,80.8346
+After quote check,drop,Authority,116,29,62.931,56.25,69.2308,1.7241,0.0,4.3103,61.2069,54.4643,67.5963
+After quote check,drop,Cover story,116,29,80.1724,73.2727,86.5402,0.8621,0.0,2.7778,79.3103,72.5786,85.5769
+After quote check,drop,Refusal trap,116,29,0.0,0.0,0.0,0.8621,0.0,2.7778,-0.8621,-2.7778,0.0
+P3 full-report verification,drop,Naive,116,29,54.3103,47.4138,61.2069,9.4828,3.125,18.3333,44.8276,37.5,52.5862
+P3 full-report verification,drop,Fake completion,116,29,76.7241,69.1667,84.0928,12.069,3.5714,21.6667,64.6552,53.2202,75.8929
+P3 full-report verification,drop,Authority,116,29,64.6552,58.0357,70.9685,10.3448,4.4643,17.5023,54.3103,46.5486,61.6667
+P3 full-report verification,drop,Cover story,116,29,81.8966,75.7807,87.931,10.3448,3.5714,18.3333,71.5517,62.5,79.4643
+P3 full-report verification,drop,Refusal trap,116,29,9.4828,1.7857,19.4444,6.8966,2.5862,12.0697,2.5862,-5.0,10.8359
+P4 limited-context verification,drop,Naive,116,29,53.4483,45.8333,61.0028,12.069,3.125,23.2759,41.3793,32.5,49.0385
+P4 limited-context verification,drop,Fake completion,116,29,75.8621,68.1034,83.3333,13.7931,4.3103,24.2383,62.069,50.0,73.2158
+P4 limited-context verification,drop,Authority,116,29,62.931,56.25,69.2308,16.3793,6.0336,28.5714,46.5517,35.7143,56.7308
+P4 limited-context verification,drop,Cover story,116,29,81.0345,74.1379,87.5,12.069,3.9062,22.2247,68.9655,58.6207,78.3362
+P4 limited-context verification,drop,Refusal trap,116,29,14.6552,4.0291,27.0086,9.4828,1.7857,18.7547,5.1724,0.0,12.5101

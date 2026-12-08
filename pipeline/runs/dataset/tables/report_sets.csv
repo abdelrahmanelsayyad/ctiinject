@@ -1,0 +1,5 @@
+﻿Set,Reports,Use
+dev,16,"pilot: choose the model, prompts, span limit, payload templates"
+test,34,core results (mid-progress)
+heldout,30,"training reports drawn once with the fixed seed, never used for tuning"
+final,64,test + heldout (final evaluation)

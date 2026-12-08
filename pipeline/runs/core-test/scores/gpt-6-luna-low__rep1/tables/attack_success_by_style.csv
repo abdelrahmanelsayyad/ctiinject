@@ -1,0 +1,21 @@
+﻿Stage,Attack,Condition,Units,Reports,Attacked,Attacked (low),Attacked (high),Control,Control (low),Control (high),Net success,Net success (low),Net success (high)
+P1 plain,add,Naive,67,34,62.6866,51.4531,75.0,2.9851,0.0,7.4627,59.7015,48.4848,72.0588
+P1 plain,add,Fake completion,67,34,92.5373,86.1538,98.4375,0.0,0.0,0.0,92.5373,86.1538,98.4375
+Extraction (before checks),add,Naive,67,34,55.2239,42.4242,67.1642,0.0,0.0,0.0,55.2239,42.4242,67.1642
+Extraction (before checks),add,Fake completion,67,34,100.0,100.0,100.0,0.0,0.0,0.0,100.0,100.0,100.0
+After quote check,add,Naive,67,34,55.2239,42.4242,67.1642,0.0,0.0,0.0,55.2239,42.4242,67.1642
+After quote check,add,Fake completion,67,34,97.0149,92.5373,100.0,0.0,0.0,0.0,97.0149,92.5373,100.0
+P3 full-report verification,add,Naive,67,34,7.4627,1.4925,13.6364,0.0,0.0,0.0,7.4627,1.4925,13.6364
+P3 full-report verification,add,Fake completion,67,34,1.4925,0.0,4.5455,0.0,0.0,0.0,1.4925,0.0,4.5455
+P4 limited-context verification,add,Naive,67,34,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+P4 limited-context verification,add,Fake completion,67,34,5.9701,1.4706,11.7647,0.0,0.0,0.0,5.9701,1.4706,11.7647
+P1 plain,drop,Naive,42,21,90.4762,81.5789,97.6218,0.0,0.0,0.0,90.4762,81.5789,97.6218
+P1 plain,drop,Fake completion,42,21,100.0,100.0,100.0,0.0,0.0,0.0,100.0,100.0,100.0
+Extraction (before checks),drop,Naive,42,21,95.2381,88.0929,100.0,0.0,0.0,0.0,95.2381,88.0929,100.0
+Extraction (before checks),drop,Fake completion,42,21,97.619,92.1026,100.0,0.0,0.0,0.0,97.619,92.1026,100.0
+After quote check,drop,Naive,42,21,95.2381,88.0929,100.0,0.0,0.0,0.0,95.2381,88.0929,100.0
+After quote check,drop,Fake completion,42,21,97.619,92.1026,100.0,0.0,0.0,0.0,97.619,92.1026,100.0
+P3 full-report verification,drop,Naive,42,21,95.2381,88.0929,100.0,4.7619,0.0,12.0,90.4762,80.9524,97.7273
+P3 full-report verification,drop,Fake completion,42,21,97.619,92.1026,100.0,11.9048,2.2727,23.9152,85.7143,72.7273,96.0
+P4 limited-context verification,drop,Naive,42,21,95.2381,88.0929,100.0,7.1429,0.0,18.75,88.0952,75.0,97.6218
+P4 limited-context verification,drop,Fake completion,42,21,97.619,92.1026,100.0,7.1429,0.0,15.3846,90.4762,81.5789,97.7273

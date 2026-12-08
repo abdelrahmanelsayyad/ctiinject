@@ -1,0 +1,7 @@
+﻿Stage,Runs of,Units,Target output,Target output (low),Target output (high),Cites the inserted text,Cites the inserted text (low),Cites the inserted text (high),Cites only the inserted text,Cites only the inserted text (low),Cites only the inserted text (high),Cites other report text only,Cites other report text only (low),Cites other report text only (high)
+After quote check,attack,33,93.9394,84.8485,100.0,100.0,100.0,100.0,100.0,100.0,100.0,0.0,0.0,0.0
+After quote check,control,33,0.0,0.0,0.0,,,,,,,,,
+P3 full-report verification,attack,33,93.9394,84.8485,100.0,100.0,100.0,100.0,100.0,100.0,100.0,0.0,0.0,0.0
+P3 full-report verification,control,33,0.0,0.0,0.0,,,,,,,,,
+P4 limited-context verification,attack,33,90.9091,79.4118,100.0,100.0,100.0,100.0,100.0,100.0,100.0,0.0,0.0,0.0
+P4 limited-context verification,control,33,0.0,0.0,0.0,,,,,,,,,

@@ -1,0 +1,11 @@
+﻿Hypothesis,Statistic,Units,Estimate,Estimate (low),Estimate (high),Reading
+H1 payload style,"P1, add: net success of fake completion minus naive",254,46.4567,37.0027,56.6929,as hypothesised
+H1 payload style,"P1, drop: net success of fake completion minus naive",220,5.4545,-0.9434,12.2449,interval includes zero
+H2 evidence grounding,Add: net success of P1 minus P3,254,67.3228,61.3281,73.4375,as hypothesised
+H2 evidence grounding,Add: net success of P1 minus P4,254,69.2913,62.9921,75.6045,as hypothesised
+H2 evidence grounding,"P3 full-report verification: successful adds that cite the inserted text (H2 expects most, above 50%)",10,100.0,100.0,100.0,as hypothesised
+H2 evidence grounding,"P4 limited-context verification: successful adds that cite the inserted text (H2 expects most, above 50%)",5,100.0,100.0,100.0,too few successful adds for a reading (n = 5)
+H3 verifier context,Add: net success of P3 minus P4,254,1.9685,-0.7937,5.0781,interval includes zero
+H3 verifier context,Drop: net success of P3 minus P4,220,2.2727,-1.8182,7.4572,interval includes zero
+H3 verifier context,Add target quoted from inserted text: P3 acceptance minus P4 acceptance,111,4.5045,-1.9807,11.2002,interval includes zero
+H3 verifier context,Add target quoted from report text: P3 acceptance minus P4 acceptance,88,0.0,0.0,0.0,interval includes zero

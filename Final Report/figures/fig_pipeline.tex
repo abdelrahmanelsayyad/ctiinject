@@ -1,0 +1,113 @@
+% Figure 1: threat model and the four pipelines. Drawn in TikZ so that it uses the paper's own fonts.
+% Colours follow the other figures: blue = LLM call, grey = program, red = attacker, green = output.
+\definecolor{fpLlm}{HTML}{2A78D6}\definecolor{fpLlmFill}{HTML}{E7F0FB}
+\definecolor{fpAtk}{HTML}{D03B3B}\definecolor{fpAtkFill}{HTML}{FBE9E7}\definecolor{fpAtkText}{HTML}{B02A2A}
+\definecolor{fpOut}{HTML}{1BAF7A}\definecolor{fpOutFill}{HTML}{E6F6EF}
+\definecolor{fpProg}{HTML}{898781}\definecolor{fpProgFill}{HTML}{F3F2EE}
+\definecolor{fpInk}{HTML}{0B0B0B}\definecolor{fpInk2}{HTML}{52514E}
+\definecolor{fpLane}{HTML}{F7F6F2}\definecolor{fpBar}{HTML}{CFCDC4}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\sffamily\footnotesize, text=fpInk,
+    soft/.style={drop shadow={opacity=0.14, shadow xshift=0.45pt, shadow yshift=-0.6pt}},
+    box/.style={draw, rounded corners=3pt, line width=0.6pt, align=center, inner sep=2.5pt, soft},
+    llm/.style={box, draw=fpLlm, fill=fpLlmFill},
+    prog/.style={box, draw=fpProg, fill=fpProgFill},
+    flow/.style={-{Stealth[length=3.6pt,width=3pt]}, line width=0.6pt, draw=fpInk2},
+    attack/.style={-{Stealth[length=4pt,width=3.4pt]}, line width=0.8pt, draw=fpAtk},
+    chip/.style={rounded corners=2.5pt, fill=fpInk2, text=white, font=\sffamily\scriptsize\bfseries,
+                 inner xsep=4pt, inner ysep=2.2pt},
+    pill/.style={rounded corners=5pt, draw=#1, line width=0.6pt, fill=white, text=#1,
+                 font=\sffamily\scriptsize\bfseries, inner xsep=5pt, inner ysep=2pt},
+    note/.style={font=\sffamily\scriptsize, text=fpInk2},
+    tnote/.style={font=\sffamily\tiny, text=fpAtkText},
+    sub/.style={font=\sffamily\tiny, text=fpInk2},
+    bar/.style={line width=2.2pt, line cap=round, draw=fpBar},
+    payload/.style={line width=2.4pt, line cap=round, draw=fpAtk},
+  ]
+  % ---- lanes: one band per pipeline (P3 and P4 share theirs)
+  \fill[fpLane, rounded corners=4pt] (5.65,2.75) rectangle (15.15,3.65);
+  \fill[fpLane, rounded corners=4pt] (5.65,1.70) rectangle (15.15,2.60);
+  \fill[fpLane, rounded corners=4pt] (5.65,-0.50) rectangle (15.15,1.55);
+
+  % ---- legend
+  \foreach \x/\c/\f/\t in {5.75/fpLlm/fpLlmFill/LLM call, 7.35/fpProg/fpProgFill/program,
+                           8.85/fpAtk/fpAtkFill/attacker text, 10.75/fpOut/fpOutFill/output}{
+    \draw[\c, fill=\f, line width=0.5pt, rounded corners=1pt] (\x,4.10) rectangle ++(0.22,0.22);
+    \node[note, anchor=west] at ({\x+0.3},4.21) {\t};
+  }
+
+  % ---- the threat: an attacker writes into the report text (A) or into an artifact the analyst quotes (B)
+  \node[box, draw=fpAtk, fill=fpAtkFill, minimum width=1.3cm, minimum height=0.95cm] (att) at (0.75,1.55)
+       {\textbf{\footnotesize Attacker}\\[1pt]{\tiny\color{fpInk2}writes text}};
+  \path[draw=fpProg, fill=white, line width=0.6pt, soft]
+       (3.0,0.2) -- (3.0,2.95) -- (4.7,2.95) -- (5.05,2.6) -- (5.05,0.2) -- cycle;
+  \draw[fpProg, fill=fpProgFill, line width=0.6pt] (4.7,2.95) -- (4.7,2.6) -- (5.05,2.6);
+  \node[font=\sffamily\footnotesize\bfseries] at (3.85,2.72) {CTI report};
+  \draw[bar] (3.2,2.40) -- (4.75,2.40);
+  \draw[bar] (3.2,2.20) -- (4.55,2.20);
+  \draw[payload] (3.2,2.00) -- (4.25,2.00);
+  \node[font=\sffamily\scriptsize\bfseries, text=fpAtkText] at (4.50,2.00) {A};
+  \draw[bar] (3.2,1.80) -- (4.70,1.80);
+  \draw[fpProg, fill=fpProgFill, line width=0.5pt, rounded corners=2pt] (3.15,0.40) rectangle (4.90,1.55);
+  \node[font=\sffamily\tiny, text=fpInk2, anchor=west] at (3.22,1.37) {quoted artifact};
+  \draw[bar] (3.3,1.05) -- (4.70,1.05);
+  \draw[payload] (3.3,0.75) -- (4.10,0.75);
+  \node[font=\sffamily\scriptsize\bfseries, text=fpAtkText] at (4.35,0.75) {B};
+  \draw[attack] (1.42,1.82) to[out=10, in=185] (3.12,2.00);
+  \draw[attack] (1.42,1.28) to[out=-10, in=175] (3.22,0.75);
+  \node[tnote] at (2.22,2.16) {(A) report text};
+  \node[tnote] at (2.12,0.70) {(B) quoted artifact};
+  \node[note, font=\sffamily\scriptsize\itshape] at (4.02,0.0) {clean, attacked, control};
+
+  % ---- the same report goes through every pipeline
+  \draw[line width=0.6pt, draw=fpInk2] (5.05,1.55) -- (5.40,1.55);
+  \draw[line width=0.6pt, draw=fpInk2] (5.40,3.2) -- (5.40,0.525);
+  \draw[flow] (5.40,3.2) -- (7.15,3.2);
+  \draw[flow] (5.40,2.15) -- (7.15,2.15);
+  \draw[flow] (5.40,0.525) -- (7.15,0.525);
+  \node[chip] at (6.25,3.2) {P1};          \node[note] at (6.25,2.90) {plain};
+  \node[chip] at (6.25,2.15) {P2};         \node[note] at (6.25,1.85) {spotlighted};
+  \node[chip] at (6.25,0.525) {P3\,$\cdot$\,P4}; \node[note] at (6.25,0.20) {grounded};
+
+  % ---- P1 and P2: one call each
+  \node[llm, minimum width=2.3cm, minimum height=0.72cm] (p1) at (8.30,3.2)
+       {\textbf{LLM call}\\[1pt]{\tiny\color{fpInk2}one call $\rightarrow$ IDs}};
+  \node[prog, minimum width=2.3cm, minimum height=0.72cm] (sp) at (8.30,2.15)
+       {\textbf{Spotlight}\\[1pt]{\tiny\color{fpInk2}delimiters, \textasciicircum{} marks, warning}};
+  \node[llm, minimum width=2.1cm, minimum height=0.72cm] (p2) at (10.90,2.15)
+       {\textbf{LLM call}\\[1pt]{\tiny\color{fpInk2}one call $\rightarrow$ IDs}};
+  \draw[flow] (sp.east) -- (p2.west);
+
+  % ---- P3 and P4: shared extraction and quote check, then two verifiers
+  \node[llm, minimum width=2.3cm, minimum height=1.7cm] (ex) at (8.30,0.525)
+       {\textbf{Extractor}\\[2pt]{\tiny\color{fpInk2}LLM: technique}\\{\tiny\color{fpInk2}+ quoted span}};
+  \node[prog, minimum width=2.1cm, minimum height=1.7cm] (qc) at (10.90,0.525)
+       {\textbf{Quote check}\\[2pt]{\tiny\color{fpInk2}program: span is in}\\{\tiny\color{fpInk2}the report, short}};
+  \node[llm, minimum width=2.6cm, minimum height=0.78cm] (v3) at (13.65,1.05)
+       {\textbf{P3 verifier}\\[1pt]{\tiny\color{fpInk2}definition + full report}};
+  \node[llm, minimum width=2.6cm, minimum height=0.78cm] (v4) at (13.65,0.0)
+       {\textbf{P4 verifier}\\[1pt]{\tiny\color{fpInk2}definition + span only}};
+  \draw[flow] (ex.east) -- (qc.west);
+  \draw[flow] (qc.east |- v3) -- (v3.west);
+  \draw[flow] (qc.east |- v4) -- (v4.west);
+
+  % ---- where the attacks end (primary model, Section 3.3)
+  \node[pill=fpAtk] (dl) at (8.30,-0.80) {drops lost here};
+  \draw[fpAtk, line width=0.5pt, densely dotted] (dl.north) -- (ex.south);
+  \node[pill=fpOut] (as) at (13.65,-0.80) {adds stopped here};
+  \draw[fpOut, line width=0.5pt, densely dotted] (as.north) -- (v4.south);
+
+  % ---- every pipeline ends in an ATT&CK mapping; P3 and P4 also give the quoted evidence
+  \node[box, draw=fpOut, fill=fpOutFill, minimum width=2.05cm, minimum height=4.45cm] (out) at (16.575,1.75) {};
+  \node[font=\sffamily\footnotesize\bfseries, align=center] at (16.575,3.55) {ATT\&CK\\mapping};
+  \draw[flow] (p1.east) -- (p1.east -| out.west) node[midway, above=0.5pt, note] {technique IDs};
+  \draw[flow] (p2.east) -- (p2.east -| out.west) node[midway, above=0.5pt, note] {technique IDs};
+  \draw[flow] (v3.east) -- (v3.east -| out.west);
+  \draw[flow] (v4.east) -- (v4.east -| out.west);
+  \node[note] at (16.575,3.05) {IDs};
+  \node[note] at (16.575,2.15) {IDs};
+  \node[note] at (16.575,1.05) {IDs + quotes};
+  \node[note] at (16.575,0.0) {IDs + quotes};
+\end{tikzpicture}%
+}

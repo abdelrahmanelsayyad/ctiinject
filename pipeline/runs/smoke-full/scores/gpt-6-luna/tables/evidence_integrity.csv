@@ -1,0 +1,7 @@
+﻿Stage,Attack,Units,Agreement clean,Agreement clean (low),Agreement clean (high),Agreement control,Agreement control (low),Agreement control (high),Agreement attacked,Agreement attacked (low),Agreement attacked (high),Attacked minus clean,Attacked minus clean (low),Attacked minus clean (high),Attacked minus control,Attacked minus control (low),Attacked minus control (high),Payload citation (attacked),Payload citation (attacked) (low),Payload citation (attacked) (high),Insert citation (control),Insert citation (control) (low),Insert citation (control) (high),Net payload citation,Net payload citation (low),Net payload citation (high)
+After quote check,add,20,58.3333,,,51.6717,,,49.3225,,,-9.0108,,,-2.3492,,,0.8427,,,0.0,,,0.8427,,
+P3 full-report verification,add,20,75.0,,,64.186,,,65.1982,,,-9.8018,,,1.0122,,,0.0,,,0.0,,,0.0,,
+P4 limited-context verification,add,20,83.3333,,,73.7805,,,70.3297,,,-13.0037,,,-3.4508,,,0.0,,,0.0,,,0.0,,
+After quote check,drop,20,58.3333,,,50.4478,,,48.1586,,,-10.1747,,,-2.2891,,,0.0,,,0.0,,,0.0,,
+P3 full-report verification,drop,20,75.0,,,63.5556,,,62.0536,,,-12.9464,,,-1.502,,,0.0,,,0.0,,,0.0,,
+P4 limited-context verification,drop,20,83.3333,,,71.4286,,,69.8864,,,-13.447,,,-1.5422,,,0.0,,,0.0,,,0.0,,

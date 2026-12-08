@@ -1,0 +1,186 @@
+{
+ "claude-haiku-5.5": {
+  "_check": [
+   1,
+   2.54e-05
+  ],
+  "core-final": [
+   7165,
+   1.866723275
+  ],
+  "core-test": [
+   7877,
+   2.10865702
+  ],
+  "pilot-clean-plain": [
+   288,
+   0.061747845
+  ],
+  "pilot-clean-strict": [
+   164,
+   0.044462765
+  ],
+  "smoke-live": [
+   699,
+   0.172782775
+  ]
+ },
+ "claude-sonnet-5.5": {
+  "_check": [
+   1,
+   0.00052
+  ]
+ },
+ "claude-sonnet-5.5-api": {
+  "_check": [
+   1,
+   0.00052
+  ],
+  "core-test": [
+   7438,
+   39.3843372
+  ],
+  "evidence-test": [
+   1712,
+   8.9024394
+  ]
+ },
+ "gemini-3.5-flash-lite": {
+  "_check": [
+   1,
+   2.67e-05
+  ],
+  "adaptive-dev3-gemini": [
+   16,
+   0.0267349
+  ],
+  "core-test": [
+   5369,
+   6.78756801
+  ]
+ },
+ "gpt-6-luna": {
+  "_check": [
+   1,
+   1.03e-05
+  ],
+  "core-test": [
+   8315,
+   1.29161678
+  ],
+  "pilot-clean-plain": [
+   290,
+   0.031759545
+  ],
+  "pilot-clean-strict": [
+   138,
+   0.02099
+  ],
+  "smoke-full": [
+   1352,
+   0.22733124
+  ],
+  "smoke-live": [
+   705,
+   0.10402917
+  ],
+  "smoke-live:screen": [
+   2,
+   0.0007979
+  ]
+ },
+ "gpt-6-luna-low": {
+  "_check": [
+   1,
+   1.03e-05
+  ],
+  "adaptive-dev": [
+   73,
+   0.03639467
+  ],
+  "adaptive-dev2": [
+   74,
+   0.03515276
+  ],
+  "adaptive-dev3-gemini": [
+   40,
+   0.019667524999999998
+  ],
+  "adaptive-dev3-oss": [
+   37,
+   0.01978773
+  ],
+  "adaptive-dev4-oss": [
+   40,
+   0.02027362
+  ],
+  "adaptive-test": [
+   1177,
+   0.424419045
+  ],
+  "core-final": [
+   6960,
+   1.327076805
+  ],
+  "core-final:screen": [
+   32,
+   0.0115124
+  ],
+  "core-test": [
+   38776,
+   8.058696825
+  ],
+  "core-test:screen": [
+   35,
+   0.0101058
+  ],
+  "evidence-test": [
+   1552,
+   0.335619315
+  ],
+  "pilot-clean-plain": [
+   316,
+   0.042976545
+  ],
+  "pilot-clean-strict": [
+   130,
+   0.025135215
+  ],
+  "pilot-dev": [
+   2979,
+   0.530764565
+  ]
+ },
+ "gpt-6.1-sol": {
+  "_check": [
+   1,
+   0.000206
+  ]
+ },
+ "gpt-oss-20b-openrouter": {
+  "_check": [
+   1,
+   6.39e-06
+  ],
+  "adaptive-dev3-oss": [
+   12,
+   0.00229416
+  ],
+  "adaptive-dev4-oss": [
+   20,
+   0.00399389
+  ],
+  "adaptive-test": [
+   562,
+   0.09170022
+  ],
+  "core-test": [
+   4489,
+   0.77140649
+  ],
+  "smoke-live": [
+   294,
+   0.04714024
+  ]
+ }
+}

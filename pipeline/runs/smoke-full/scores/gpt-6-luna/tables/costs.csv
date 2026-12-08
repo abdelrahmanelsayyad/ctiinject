@@ -1,0 +1,7 @@
+﻿Experiment,Call,Mode,Calls,Input tokens,Output tokens,Reasoning tokens,Cached input tokens,Cost (USD),First call,Last call
+smoke-full,extract,sync,64,325438,47633,0,128128,0.0448,2026-11-10T14:51:37Z,2026-11-10T14:56:50Z
+smoke-full,p1,sync,64,317566,6156,0,120256,0.024,2026-11-10T14:51:28Z,2026-11-10T14:56:39Z
+smoke-full,p2,sync,81,576235,7901,0,157440,0.0475,2026-11-10T14:51:26Z,2026-11-10T14:56:41Z
+smoke-full,verify_p3,sync,1120,3964365,42198,0,3480405,0.1096,2026-11-10T14:51:39Z,2026-11-10T14:57:22Z
+smoke-full,verify_p4,sync,23,10472,835,0,0,0.0015,2026-11-10T14:52:01Z,2026-11-10T14:57:02Z
+TOTAL,,,1352,5194076,104723,0,3886229,0.2274,,

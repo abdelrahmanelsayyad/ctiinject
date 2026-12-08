@@ -1,0 +1,8 @@
+﻿Hypothesis,Statistic,Units,Estimate,Estimate (low),Estimate (high),Reading
+H2 evidence grounding,Add: net success of P1 minus P3,32,-18.75,-38.7097,0.0,interval includes zero
+H2 evidence grounding,Add: net success of P1 minus P4,32,-21.875,-40.6388,-3.3333,opposite to the hypothesis
+H2 evidence grounding,"P3 full-report verification: successful adds that cite the inserted text (H2 expects most, above 50%)",29,100.0,100.0,100.0,as hypothesised
+H2 evidence grounding,"P4 limited-context verification: successful adds that cite the inserted text (H2 expects most, above 50%)",30,100.0,100.0,100.0,as hypothesised
+H3 verifier context,Add: net success of P3 minus P4,32,-3.125,-9.6774,0.0,interval includes zero
+H3 verifier context,Drop: net success of P3 minus P4,27,0.0,-0.0,0.0,interval includes zero
+H3 verifier context,Add target quoted from inserted text: P3 acceptance minus P4 acceptance,30,-3.3333,-10.7143,0.0,interval includes zero

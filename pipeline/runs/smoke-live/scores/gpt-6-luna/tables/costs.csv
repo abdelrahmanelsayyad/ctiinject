@@ -1,0 +1,6 @@
+﻿Experiment,Call,Mode,Calls,Input tokens,Output tokens,Reasoning tokens,Cached input tokens,Cost (USD),First call,Last call
+smoke-live,extract,sync,34,191343,21128,0,66066,0.0238,2026-11-10T14:17:23Z,2026-11-10T14:20:49Z
+smoke-live,p1,sync,34,187161,2802,0,62007,0.0146,2026-11-10T14:17:15Z,2026-11-10T14:20:43Z
+smoke-live,verify_p3,sync,522,2112557,19284,0,1845694,0.0583,2026-11-10T14:17:25Z,2026-11-10T15:05:46Z
+smoke-live,verify_p4,sync,115,53246,4103,0,0,0.0074,2026-11-10T14:17:43Z,2026-11-10T15:05:44Z
+TOTAL,,,705,2544307,47317,0,1973767,0.1041,,

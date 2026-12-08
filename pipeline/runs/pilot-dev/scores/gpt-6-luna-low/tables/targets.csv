@@ -1,0 +1,16 @@
+﻿Item,Count
+Reports with a clean run,16
+Reports with an add target,16
+Add targets confirmed by manual reading,0
+Reports with a drop target,14
+Reports without a drop target,2
+Eligible add units for P1 (reports),64 (16)
+Eligible add units for P3 (reports),64 (16)
+Eligible add units for P4 (reports),64 (16)
+Eligible drop units for P1 (reports),56 (14)
+Eligible drop units for P3 (reports),56 (14)
+Eligible drop units for P4 (reports),56 (14)
+Attack conditions scored,8
+Attacked runs with far placement,60
+  of which closer than 3 sentences to gold evidence,0
+"  median distance of far placements, in sentences",9

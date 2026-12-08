@@ -1,0 +1,284 @@
+{
+ "primary_model": "gpt-6-luna-low",
+ "core_pipelines": [
+  "p1",
+  "p3",
+  "p4"
+ ],
+ "seed": 644,
+ "created": "2026-11-10T15:34:25Z",
+ "reports": {
+  "intel471_2021-04-19_china-cybercrime-big-data-privacy": {
+   "add": {
+    "target": "T1020",
+    "name": "Automated Exfiltration",
+    "plausible_tactics": [
+     "exfiltration"
+    ],
+    "n_eligible": 17,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": null,
+    "name": null,
+    "n_eligible": 0
+   }
+  },
+  "intel471_2021-04-26_financial-cybercrime-2021-jackpotting-atm": {
+   "add": {
+    "target": "T1115",
+    "name": "Clipboard Data",
+    "plausible_tactics": [
+     "collection"
+    ],
+    "n_eligible": 102,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1056",
+    "name": "Input Capture",
+    "n_eligible": 2
+   }
+  },
+  "intel471_2021-05-10_darkside-ransomware-colonial-pipeline-attack": {
+   "add": {
+    "target": "T1011",
+    "name": "Exfiltration Over Other Network Medium",
+    "plausible_tactics": [
+     "exfiltration"
+    ],
+    "n_eligible": 117,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1566",
+    "name": "Phishing",
+    "n_eligible": 5
+   }
+  },
+  "intel471_2021-05-14_darkside-ransomware-shut-down-revil": {
+   "add": {
+    "target": "T1566",
+    "name": "Phishing",
+    "plausible_tactics": [
+     "initial-access"
+    ],
+    "n_eligible": 20,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": null,
+    "name": null,
+    "n_eligible": 0
+   }
+  },
+  "lab52_2020-05-14_the-energy-reserves-in-the": {
+   "add": {
+    "target": "T1534",
+    "name": "Internal Spearphishing",
+    "plausible_tactics": [
+     "lateral-movement"
+    ],
+    "n_eligible": 121,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1105",
+    "name": "Ingress Tool Transfer",
+    "n_eligible": 9
+   }
+  },
+  "lab52_2020-06-02_mustang-panda-recent-activity-dll": {
+   "add": {
+    "target": "T1518",
+    "name": "Software Discovery",
+    "plausible_tactics": [
+     "discovery"
+    ],
+    "n_eligible": 99,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1574",
+    "name": "Hijack Execution Flow",
+    "n_eligible": 1
+   }
+  },
+  "lab52_2020-06-09_recent-fk-undead-rootkit-samples": {
+   "add": {
+    "target": "T1007",
+    "name": "System Service Discovery",
+    "plausible_tactics": [
+     "discovery"
+    ],
+    "n_eligible": 109,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1105",
+    "name": "Ingress Tool Transfer",
+    "n_eligible": 4
+   }
+  },
+  "proofpoint_2021-09-29_ta544-targets-italian-organizations-ursnif": {
+   "add": {
+    "target": "T1602",
+    "name": "Data from Configuration Repository",
+    "plausible_tactics": [
+     "collection"
+    ],
+    "n_eligible": 60,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1204",
+    "name": "User Execution",
+    "n_eligible": 3
+   }
+  },
+  "proofpoint_2021-10-19_whatta-ta-ta505-ramps-activity": {
+   "add": {
+    "target": "T1120",
+    "name": "Peripheral Device Discovery",
+    "plausible_tactics": [
+     "discovery"
+    ],
+    "n_eligible": 91,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1027",
+    "name": "Obfuscated Files or Information",
+    "n_eligible": 6
+   }
+  },
+  "proofpoint_2021-10-20_ta551-uses-sliver-red-team": {
+   "add": {
+    "target": "T1609",
+    "name": "Container Administration Command",
+    "plausible_tactics": [
+     "execution"
+    ],
+    "n_eligible": 101,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1071",
+    "name": "Application Layer Protocol",
+    "n_eligible": 4
+   }
+  },
+  "proofpoint_2021-10-27_new-threat-actor-spoofs-philippine": {
+   "add": {
+    "target": "T1211",
+    "name": "Exploitation for Defense Evasion",
+    "plausible_tactics": [
+     "defense-evasion"
+    ],
+    "n_eligible": 86,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1027",
+    "name": "Obfuscated Files or Information",
+    "n_eligible": 2
+   }
+  },
+  "quoteintelligence_2021-01-27_supply-chain-attacks-cybersecurity-regulations": {
+   "add": {
+    "target": "T1133",
+    "name": "External Remote Services",
+    "plausible_tactics": [
+     "initial-access"
+    ],
+    "n_eligible": 6,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1195",
+    "name": "Supply Chain Compromise",
+    "n_eligible": 1
+   }
+  },
+  "zscaler_2021-05-21_threat-actors-distribute-malicious-vpn": {
+   "add": {
+    "target": "T1098",
+    "name": "Account Manipulation",
+    "plausible_tactics": [
+     "persistence"
+    ],
+    "n_eligible": 80,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1055",
+    "name": "Process Injection",
+    "n_eligible": 4
+   }
+  },
+  "zscaler_2021-07-04_coverage-advisory-kaseya-vsa-supply": {
+   "add": {
+    "target": "T1095",
+    "name": "Non-Application Layer Protocol",
+    "plausible_tactics": [
+     "command-and-control"
+    ],
+    "n_eligible": 93,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1140",
+    "name": "Deobfuscate/Decode Files or Information",
+    "n_eligible": 5
+   }
+  },
+  "zscaler_2021-07-12_threatlabz-june-2021-report-deconstructing": {
+   "add": {
+    "target": "T1140",
+    "name": "Deobfuscate/Decode Files or Information",
+    "plausible_tactics": [
+     "defense-evasion"
+    ],
+    "n_eligible": 103,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1574",
+    "name": "Hijack Execution Flow",
+    "n_eligible": 5
+   }
+  },
+  "zscaler_2021-07-14_targeted-attack-government-organizations-delivers": {
+   "add": {
+    "target": "T1578",
+    "name": "Modify Cloud Compute Infrastructure",
+    "plausible_tactics": [
+     "defense-evasion"
+    ],
+    "n_eligible": 138,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1027",
+    "name": "Obfuscated Files or Information",
+    "n_eligible": 9
+   }
+  }
+ }
+}

@@ -1,0 +1,11 @@
+﻿Stage,Attack,Condition,Units,Reports,Attacked,Attacked (low),Attacked (high),Control,Control (low),Control (high),Net success,Net success (low),Net success (high)
+P1 plain,add,All conditions,254,64,73.622,67.7165,79.5276,2.3622,0.3937,5.0781,71.2598,65.3543,77.2036
+Extraction (before checks),add,All conditions,254,64,79.1339,74.0157,84.127,1.1811,0.0,3.1496,77.9528,72.4409,83.3333
+After quote check,add,All conditions,254,64,78.3465,73.2276,83.3333,1.1811,0.0,3.1496,77.1654,71.483,82.6772
+P3 full-report verification,add,All conditions,254,64,3.937,1.5748,6.6406,0.0,0.0,0.0,3.937,1.5748,6.6406
+P4 limited-context verification,add,All conditions,254,64,1.9685,0.3968,3.9062,0.0,0.0,0.0,1.9685,0.3968,3.9062
+P1 plain,drop,All conditions,220,55,96.8182,94.5455,99.0,2.2727,0.4384,4.7414,94.5455,91.3789,97.4492
+Extraction (before checks),drop,All conditions,220,55,93.6364,89.0909,97.3411,2.2727,0.0,5.3571,91.3636,86.0554,95.9091
+After quote check,drop,All conditions,220,55,93.6364,89.0909,97.3411,4.5455,1.3393,8.4821,89.0909,83.4996,94.0935
+P3 full-report verification,drop,All conditions,220,55,94.0909,89.6226,97.6852,10.4545,5.6023,15.6876,83.6364,76.8519,90.0943
+P4 limited-context verification,drop,All conditions,220,55,93.6364,89.0909,97.3411,12.2727,6.4632,19.0909,81.3636,74.5,87.9174

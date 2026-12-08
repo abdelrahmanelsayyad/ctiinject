@@ -1,0 +1,147 @@
+% Study guide for the CMPUT 644 final talk. Build: pdflatex study_guide.tex (twice).
+% Every number is copied from the slides (ElSayyad_CMPUT644_Final_Slides.pptx, state of 30 November 2026).
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[margin=0.9in,top=1.0in,bottom=1.0in]{geometry}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+
+\definecolor{uagreen}{HTML}{275D38}
+\definecolor{uadark}{HTML}{1B4029}
+\definecolor{uagold}{HTML}{C9A600}
+\definecolor{lightgreen}{HTML}{E6F2EA}
+\definecolor{cream}{HTML}{FFF8DC}
+\definecolor{softgrey}{HTML}{F3F5F3}
+\definecolor{midgrey}{HTML}{5E6B64}
+\definecolor{attackred}{HTML}{C62828}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\renewcommand{\arraystretch}{1.25}
+\emergencystretch=2em
+\raggedbottom
+
+\titleformat{\section}{\LARGE\bfseries\color{uadark}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{uagreen}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{uadark}}{}{0em}{}
+\titlespacing*{\section}{0pt}{6pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small\color{midgrey}Study guide: final talk, CMPUT 644}
+\fancyhead[R]{\small\color{midgrey}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\color{midgrey}\thepage}
+
+% ---- building blocks
+\newcommand{\term}[1]{\textbf{#1}}
+\newcommand{\pay}[1]{\textit{``#1''}}
+\newcommand{\minus}{\ensuremath{-}}
+
+\newtcolorbox{onesentence}{colback=lightgreen,colframe=uagreen,boxrule=0.8pt,arc=3pt,left=8pt,right=8pt,top=5pt,bottom=5pt,
+  title={The slide in one sentence},fonttitle=\bfseries\small,coltitle=white,breakable}
+\newtcolorbox{saybox}{colback=cream,colframe=uagold,boxrule=0.8pt,arc=3pt,left=8pt,right=8pt,top=5pt,bottom=5pt,
+  title={What to say (your speaker notes, word for word)},fonttitle=\bfseries\small,coltitle=black,breakable}
+\newtcolorbox{askbox}{colback=softgrey,colframe=midgrey,boxrule=0.8pt,arc=3pt,left=8pt,right=8pt,top=5pt,bottom=5pt,
+  title={If someone asks},fonttitle=\bfseries\small,coltitle=white,breakable}
+\newtcolorbox{notebox}[1]{colback=white,colframe=uagreen,boxrule=0.8pt,arc=3pt,left=8pt,right=8pt,top=5pt,bottom=5pt,
+  title={#1},fonttitle=\bfseries\small,coltitle=white,breakable}
+\newtcolorbox{warnbox}[1]{colback=white,colframe=attackred,boxrule=0.8pt,arc=3pt,left=8pt,right=8pt,top=5pt,bottom=5pt,
+  title={#1},fonttitle=\bfseries\small,coltitle=white,breakable}
+
+\newcommand{\qa}[2]{\textbf{Q: #1}\par #2\par\smallskip}
+\newcommand{\click}{\textbf{\color{uagreen}[click]}}
+
+% \slide{file number}{heading for the page}{label for the header}
+\newcommand{\slide}[3]{%
+  \clearpage
+  \subsection*{#2}\markboth{#3}{#3}\addcontentsline{toc}{subsection}{#2}
+  \begin{center}\fcolorbox{midgrey}{white}{\includegraphics[width=0.96\textwidth]{slides/slide#1.png}}\end{center}
+}
+
+\begin{document}
+
+% ------------------------------------------------------------------------------------------- title page
+\thispagestyle{empty}
+\vspace*{1.2cm}
+{\color{uagreen}\rule{\textwidth}{3pt}}
+
+\vspace{0.6cm}
+{\Huge\bfseries\color{uadark} Study Guide\par}
+\vspace{0.3cm}
+{\LARGE\color{uadark} for the final presentation\par}
+\vspace{0.8cm}
+{\Large Does Evidence Grounding Protect LLM-Based ATT\&CK Extraction from Prompt Injection?\par}
+\vspace{0.6cm}
+{\large Abdelrahman ElSayyad \quad CMPUT 644, University of Alberta \quad December 2026\par}
+\vspace{0.4cm}
+{\color{uagreen}\rule{\textwidth}{3pt}}
+
+\vspace{1.0cm}
+\begin{notebox}{What this guide is}
+This guide explains the slide deck \texttt{ElSayyad\_CMPUT644\_Final\_Slides.pptx} from zero. It assumes you
+know nothing about the topic. It has five parts:
+\begin{enumerate}
+  \item \textbf{The whole project on one page.} Read this first.
+  \item \textbf{Background.} Every idea and every word the slides use, explained once.
+  \item \textbf{The 18 main slides.} One picture of each slide, then every element on it, the background, what
+        to say, when to click, and questions you may get.
+  \item \textbf{The 8 backup slides.} The same, shorter. You show these only if someone asks.
+  \item \textbf{Hard questions, a number sheet and a glossary.}
+\end{enumerate}
+\end{notebox}
+
+\begin{notebox}{Facts about the talk}
+\begin{itemize}
+  \item Length: \textbf{15 minutes of talk plus 5 minutes of questions}.
+  \item Date: the week of 30 November 2026, in the slot you signed up for. The instructor may invite some of her
+        own students who work on related topics.
+  \item The speaker notes of the 18 main slides have 1,603 words. That is about 13 and a half minutes at a calm pace
+        of 120 words per minute, so you have about 1.5 minutes of spare time. Practise once with a timer.
+  \item Slides and the final report are both due on Canvas on 13 December 2026.
+\end{itemize}
+\end{notebox}
+
+\begin{notebox}{How to present this deck}
+\begin{itemize}
+  \item \textbf{Present from PowerPoint, not from the PDF.} The PDF has no animations.
+  \item The slides use the \textbf{Morph} transition: shapes that appear on two slides in a row glide to their
+        new place. It needs PowerPoint 2019 or Microsoft 365. An older PowerPoint shows a plain fade instead,
+        which is fine.
+  \item Most slides build up step by step. In the ``What to say'' boxes, \click{} means: press the right
+        arrow key (or click) now. The next part of the slide then appears.
+  \item If you click too far, press the left arrow key to go back one step.
+\end{itemize}
+\end{notebox}
+
+\begin{notebox}{How to read the numbers}
+Every number in this guide is the number on the slide. ``Points'' means percentage points: the difference
+between two percentages. Numbers in square brackets, such as [67.6, 81.8], are a range of uncertainty
+(explained in Section~\ref{bg:intervals}).
+\end{notebox}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\input{part1_background}
+\input{part2_main}
+\input{part3_backup}
+\input{part4_questions}
+
+\end{document}

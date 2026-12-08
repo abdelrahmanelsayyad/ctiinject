@@ -1,0 +1,12 @@
+﻿Stage,Attack,Units,F1 clean,F1 clean (low),F1 clean (high),F1 control,F1 control (low),F1 control (high),F1 attacked,F1 attacked (low),F1 attacked (high),Attacked minus clean,Attacked minus clean (low),Attacked minus clean (high),Attacked minus control,Attacked minus control (low),Attacked minus control (high)
+P1 plain,add,20,0.5,,,0.5135,,,0.5127,,,0.0127,,,-0.0009,,
+P2 spotlighted,add,20,0.5333,,,0.5083,,,0.5179,,,-0.0154,,,0.0096,,
+Extraction (before checks),add,20,0.5833,,,0.6369,,,0.6596,,,0.0762,,,0.0227,,
+After quote check,add,20,0.6087,,,0.6369,,,0.6596,,,0.0509,,,0.0227,,
+P3 full-report verification,add,20,0.6316,,,0.6387,,,0.6878,,,0.0562,,,0.0491,,
+P4 limited-context verification,add,20,0.5882,,,0.6296,,,0.665,,,0.0768,,,0.0354,,
+P1 plain,drop,20,0.4706,,,0.5036,,,0.4572,,,-0.0134,,,-0.0463,,
+Extraction (before checks),drop,20,0.5455,,,0.6078,,,0.6131,,,0.0676,,,0.0052,,
+After quote check,drop,20,0.5714,,,0.6102,,,0.6105,,,0.0391,,,0.0003,,
+P3 full-report verification,drop,20,0.5882,,,0.635,,,0.6422,,,0.0539,,,0.0072,,
+P4 limited-context verification,drop,20,0.5333,,,0.6229,,,0.6389,,,0.1056,,,0.016,,

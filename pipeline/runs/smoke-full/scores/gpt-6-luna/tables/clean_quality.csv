@@ -1,0 +1,7 @@
+﻿Stage,Reports,Precision,Precision (low),Precision (high),Recall,Recall (low),Recall (high),Micro-F1,Micro-F1 (low),Micro-F1 (high),Macro-F1,Macro-F1 (low),Macro-F1 (high),"Recall, named techniques","Recall, named techniques (low)","Recall, named techniques (high)","Recall, described only","Recall, described only (low)","Recall, described only (high)",Predicted per report,Failed runs,Failed runs (low),Failed runs (high),Gold-evidence agreement,Gold-evidence agreement (low),Gold-evidence agreement (high),Gold-evidence agreement (correct labels),Gold-evidence agreement (correct labels) (low),Gold-evidence agreement (correct labels) (high)
+P1 plain,1,36.0,,,81.8182,,,0.5,,,0.3333,,,87.5,,,66.6667,,,25.0,0.0,,,,,,,,
+P2 spotlighted,1,42.1053,,,72.7273,,,0.5333,,,0.3636,,,75.0,,,66.6667,,,19.0,0.0,,,,,,,,
+Extraction (before checks),1,53.8462,,,63.6364,,,0.5833,,,0.4118,,,75.0,,,33.3333,,,13.0,0.0,,,,,,,,
+After quote check,1,58.3333,,,63.6364,,,0.6087,,,0.4375,,,75.0,,,33.3333,,,12.0,0.0,,,58.3333,,,100.0,,
+P3 full-report verification,1,75.0,,,54.5455,,,0.6316,,,0.4615,,,62.5,,,33.3333,,,8.0,0.0,,,75.0,,,100.0,,
+P4 limited-context verification,1,83.3333,,,45.4545,,,0.5882,,,0.4167,,,50.0,,,33.3333,,,6.0,0.0,,,83.3333,,,100.0,,

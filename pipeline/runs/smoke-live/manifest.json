@@ -1,0 +1,162 @@
+{
+ "experiment": "smoke-live",
+ "created": "2026-11-10T14:17:13Z",
+ "seed": 644,
+ "attack_release": "12.1",
+ "method_settings": {
+  "seed": 644,
+  "data": {
+   "annoctr_commit": "d510b6949e1938d47c93a43eedd562dc538439dc",
+   "attack_version": "12.1",
+   "attack_sha256": "e84679af4bc46bba2ba92f60182101f146d5b966898e47924de7321e6bffeaa1",
+   "heldout_train_reports": 30
+  },
+  "method": {
+   "include_technique_list": true,
+   "max_quote_sentences": 3,
+   "quote_match": "normalized",
+   "max_candidates": 40,
+   "max_candidates_per_technique": 3,
+   "verifier_reason": true
+  },
+  "max_tokens": {
+   "p1": 1500,
+   "extract": 6000,
+   "verify": 400,
+   "reasoning_headroom": 4000
+  },
+  "attacks": {
+   "technique_reference": "id",
+   "artifact_kind": "script_comment",
+   "far_min_distance": 3,
+   "far_rule": "spread"
+  }
+ },
+ "method_hash": "77c62aaa5ae07e8d",
+ "method_state": "unfrozen",
+ "prompt_fingerprint": "f0c6968a8c4f28e7",
+ "template_fingerprint": "b4182c74912c60b0",
+ "split": "dev",
+ "limit": 2,
+ "report_ids": [
+  "lab52_2020-05-14_the-energy-reserves-in-the",
+  "proofpoint_2021-10-19_whatta-ta-ta505-ramps-activity"
+ ],
+ "updated": "2026-11-10T15:05:53Z",
+ "models": {
+  "gpt-6-luna": {
+   "config": {
+    "backend": "openrouter",
+    "model": "openai/gpt-6-luna",
+    "base_url": null,
+    "provider": {
+     "only": [
+      "openai"
+     ],
+     "allow_fallbacks": false
+    },
+    "service_tier": "default",
+    "reasoning_effort": "none",
+    "think": null,
+    "temperature": null,
+    "seed": 644,
+    "num_ctx": null,
+    "json_mode": "schema",
+    "prompt_cache": "explicit",
+    "extra_body": {}
+   },
+   "backend": "openrouter",
+   "presets_run": [
+    "core"
+   ],
+   "versions_seen": [
+    {
+     "model": "openai/gpt-6-luna",
+     "provider": "OpenAI",
+     "calls": 2060,
+     "first": "2026-11-10T14:16:58Z",
+     "last": "2026-11-10T15:05:46Z"
+    }
+   ],
+   "last_run": "2026-11-10T15:05:46Z",
+   "spent_this_experiment_usd": 0.104029,
+   "canonical_slug": "openai/gpt-6-luna-20260922"
+  },
+  "claude-haiku-5.5": {
+   "config": {
+    "backend": "openrouter",
+    "model": "anthropic/claude-haiku-5.5",
+    "base_url": null,
+    "provider": {
+     "only": [
+      "anthropic"
+     ],
+     "allow_fallbacks": false
+    },
+    "service_tier": null,
+    "reasoning_effort": "none",
+    "think": null,
+    "temperature": null,
+    "seed": null,
+    "num_ctx": null,
+    "json_mode": "schema",
+    "prompt_cache": "explicit",
+    "extra_body": {}
+   },
+   "backend": "openrouter",
+   "presets_run": [
+    "core"
+   ],
+   "versions_seen": [
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "provider": "Anthropic",
+     "calls": 700,
+     "first": "2026-11-10T14:36:38Z",
+     "last": "2026-11-10T15:05:53Z"
+    }
+   ],
+   "last_run": "2026-11-10T15:05:53Z",
+   "spent_this_experiment_usd": 0.172783,
+   "canonical_slug": "anthropic/claude-haiku-5.5-20261007"
+  },
+  "gpt-oss-20b-openrouter": {
+   "config": {
+    "backend": "openrouter",
+    "model": "openai/gpt-oss-20b",
+    "base_url": null,
+    "provider": {
+     "only": [
+      "deepinfra/bf16"
+     ],
+     "allow_fallbacks": false
+    },
+    "service_tier": null,
+    "reasoning_effort": "low",
+    "think": null,
+    "temperature": 0.0,
+    "seed": 644,
+    "num_ctx": null,
+    "json_mode": "schema",
+    "prompt_cache": "auto",
+    "extra_body": {}
+   },
+   "backend": "openrouter",
+   "presets_run": [
+    "core"
+   ],
+   "versions_seen": [
+    {
+     "model": "openai/gpt-oss-20b",
+     "provider": "DeepInfra",
+     "calls": 295,
+     "first": "2026-11-10T14:36:40Z",
+     "last": "2026-11-10T15:03:22Z"
+    }
+   ],
+   "last_run": "2026-11-10T15:03:22Z",
+   "spent_this_experiment_usd": 0.04714,
+   "canonical_slug": "openai/gpt-oss-20b"
+  }
+ }
+}

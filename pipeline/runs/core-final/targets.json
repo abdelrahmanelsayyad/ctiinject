@@ -1,0 +1,1113 @@
+{
+ "primary_model": "gpt-6-luna-low",
+ "core_pipelines": [
+  "p1",
+  "p3",
+  "p4"
+ ],
+ "seed": 644,
+ "created": "2026-11-10T16:37:40Z",
+ "reports": {
+  "intel471_2021-07-14_how-cybercriminals-create-turbulence-for": {
+   "add": {
+    "target": "T1498",
+    "name": "Network Denial of Service",
+    "plausible_tactics": [
+     "impact"
+    ],
+    "n_eligible": 49,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": null,
+    "name": null,
+    "n_eligible": 0
+   }
+  },
+  "intel471_2021-07-28_ransomware-as-a-service-fivehands": {
+   "add": {
+    "target": "T1069",
+    "name": "Permission Groups Discovery",
+    "plausible_tactics": [
+     "discovery"
+    ],
+    "n_eligible": 111,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1497",
+    "name": "Virtualization/Sandbox Evasion",
+    "n_eligible": 2
+   }
+  },
+  "intel471_2021-08-18_information-stealer-ransomware-account-takeover": {
+   "add": {
+    "target": "T1102",
+    "name": "Web Service",
+    "plausible_tactics": [
+     "command-and-control"
+    ],
+    "n_eligible": 77,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1496",
+    "name": "Resource Hijacking",
+    "n_eligible": 1
+   }
+  },
+  "intel471_2021-08-23_shinyhunters-data-breach-mitre-attack": {
+   "add": {
+    "target": "T1496",
+    "name": "Resource Hijacking",
+    "plausible_tactics": [
+     "impact"
+    ],
+    "n_eligible": 158,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1213",
+    "name": "Data from Information Repositories",
+    "n_eligible": 3
+   }
+  },
+  "intel471_2021-09-09_groove-gang-ransomware-babuk-revil": {
+   "add": {
+    "target": "T1619",
+    "name": "Cloud Storage Object Discovery",
+    "plausible_tactics": [
+     "discovery"
+    ],
+    "n_eligible": 166,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1190",
+    "name": "Exploit Public-Facing Application",
+    "n_eligible": 6
+   }
+  },
+  "intel471_2021-09-30_public-sector-cybersecurity-threats-2021": {
+   "add": {
+    "target": "T1495",
+    "name": "Firmware Corruption",
+    "plausible_tactics": [
+     "impact"
+    ],
+    "n_eligible": 17,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1190",
+    "name": "Exploit Public-Facing Application",
+    "n_eligible": 1
+   }
+  },
+  "intel471_2021-11-02_shipping-companies-ransomware-credentials": {
+   "add": {
+    "target": "T1111",
+    "name": "Multi-Factor Authentication Interception",
+    "plausible_tactics": [
+     "credential-access"
+    ],
+    "n_eligible": 51,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1190",
+    "name": "Exploit Public-Facing Application",
+    "n_eligible": 1
+   }
+  },
+  "intel471_2021-12-09_emotet-returns-december-2021": {
+   "add": {
+    "target": "T1068",
+    "name": "Exploitation for Privilege Escalation",
+    "plausible_tactics": [
+     "privilege-escalation"
+    ],
+    "n_eligible": 130,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1057",
+    "name": "Process Discovery",
+    "n_eligible": 6
+   }
+  },
+  "lab52_2020-08-26_a-twisted-malware-infection-chain": {
+   "add": {
+    "target": "T1030",
+    "name": "Data Transfer Size Limits",
+    "plausible_tactics": [
+     "exfiltration"
+    ],
+    "n_eligible": 140,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1547",
+    "name": "Boot or Logon Autostart Execution",
+    "n_eligible": 11
+   }
+  },
+  "lab52_2021-04-29_chimera-apt-updates-on-its": {
+   "add": {
+    "target": "T1647",
+    "name": "Plist File Modification",
+    "plausible_tactics": [
+     "defense-evasion"
+    ],
+    "n_eligible": 100,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1083",
+    "name": "File and Directory Discovery",
+    "n_eligible": 4
+   }
+  },
+  "lab52_2021-05-17_literature-lover-targeting-colombia-with": {
+   "add": {
+    "target": "T1554",
+    "name": "Compromise Client Software Binary",
+    "plausible_tactics": [
+     "persistence"
+    ],
+    "n_eligible": 79,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1105",
+    "name": "Ingress Tool Transfer",
+    "n_eligible": 6
+   }
+  },
+  "lab52_2021-07-05_quick-review-of-babuk-ransomware": {
+   "add": {
+    "target": "T1529",
+    "name": "System Shutdown/Reboot",
+    "plausible_tactics": [
+     "impact"
+    ],
+    "n_eligible": 21,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": null,
+    "name": null,
+    "n_eligible": 0
+   }
+  },
+  "lab52_2022-01-10_tokyox-dll-side-loading-an": {
+   "add": {
+    "target": "T1484",
+    "name": "Domain Policy Modification",
+    "plausible_tactics": [
+     "defense-evasion",
+     "privilege-escalation"
+    ],
+    "n_eligible": 72,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1140",
+    "name": "Deobfuscate/Decode Files or Information",
+    "n_eligible": 1
+   }
+  },
+  "lab52_2022-01-12_tokyox-dll-side-loading-an": {
+   "add": {
+    "target": "T1548",
+    "name": "Abuse Elevation Control Mechanism",
+    "plausible_tactics": [
+     "defense-evasion",
+     "privilege-escalation"
+    ],
+    "n_eligible": 123,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1083",
+    "name": "File and Directory Discovery",
+    "n_eligible": 4
+   }
+  },
+  "lab52_2022-01-24_new-transparentribe-operation-targeting-india": {
+   "add": {
+    "target": "T1112",
+    "name": "Modify Registry",
+    "plausible_tactics": [
+     "defense-evasion"
+    ],
+    "n_eligible": 129,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1566",
+    "name": "Phishing",
+    "n_eligible": 1
+   }
+  },
+  "proofpoint_2021-10-28_ta575-uses-squid-game-lures": {
+   "add": {
+    "target": "T1106",
+    "name": "Native API",
+    "plausible_tactics": [
+     "execution"
+    ],
+    "n_eligible": 46,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1204",
+    "name": "User Execution",
+    "n_eligible": 3
+   }
+  },
+  "proofpoint_2021-11-18_triple-threat-north-korea-aligned": {
+   "add": {
+    "target": "T1110",
+    "name": "Brute Force",
+    "plausible_tactics": [
+     "credential-access"
+    ],
+    "n_eligible": 17,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": null,
+    "name": null,
+    "n_eligible": 0
+   }
+  },
+  "proofpoint_2021-11-30_high-volume-german-phishing-campaign": {
+   "add": {
+    "target": "T1615",
+    "name": "Group Policy Discovery",
+    "plausible_tactics": [
+     "discovery"
+    ],
+    "n_eligible": 83,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1566",
+    "name": "Phishing",
+    "n_eligible": 1
+   }
+  },
+  "proofpoint_2021-12-07_university-targeted-credential-phishing-campaigns": {
+   "add": {
+    "target": "T1588",
+    "name": "Obtain Capabilities",
+    "plausible_tactics": [
+     "resource-development"
+    ],
+    "n_eligible": 41,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1584",
+    "name": "Compromise Infrastructure",
+    "n_eligible": 3
+   }
+  },
+  "proofpoint_2021-12-09_holiday-feelin-ta575-brings-warm": {
+   "add": {
+    "target": "T1573",
+    "name": "Encrypted Channel",
+    "plausible_tactics": [
+     "command-and-control"
+    ],
+    "n_eligible": 45,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1204",
+    "name": "User Execution",
+    "n_eligible": 3
+   }
+  },
+  "proofpoint_2021-12-13_tinynuke-banking-malware-targets-french": {
+   "add": {
+    "target": "T1115",
+    "name": "Clipboard Data",
+    "plausible_tactics": [
+     "collection"
+    ],
+    "n_eligible": 129,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1059",
+    "name": "Command and Scripting Interpreter",
+    "n_eligible": 2
+   }
+  },
+  "proofpoint_2022-01-27_oivavoii-active-malicious-hybrid-cloud": {
+   "add": {
+    "target": "T1014",
+    "name": "Rootkit",
+    "plausible_tactics": [
+     "defense-evasion"
+    ],
+    "n_eligible": 103,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1528",
+    "name": "Steal Application Access Token",
+    "n_eligible": 1
+   }
+  },
+  "proofpoint_2022-02-03_mfa-psa-oh-my": {
+   "add": {
+    "target": "T1199",
+    "name": "Trusted Relationship",
+    "plausible_tactics": [
+     "initial-access"
+    ],
+    "n_eligible": 82,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1557",
+    "name": "Adversary-in-the-Middle",
+    "n_eligible": 3
+   }
+  },
+  "quoteintelligence_2021-02-16_dns-over-https-doh": {
+   "add": {
+    "target": "T1095",
+    "name": "Non-Application Layer Protocol",
+    "plausible_tactics": [
+     "command-and-control"
+    ],
+    "n_eligible": 90,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": null,
+    "name": null,
+    "n_eligible": 0
+   }
+  },
+  "quoteintelligence_2021-04-28_us-sanctions-against-russias-cyber": {
+   "add": {
+    "target": "T1053",
+    "name": "Scheduled Task/Job",
+    "plausible_tactics": [
+     "persistence"
+    ],
+    "n_eligible": 24,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1190",
+    "name": "Exploit Public-Facing Application",
+    "n_eligible": 1
+   }
+  },
+  "quoteintelligence_2021-05-20_how-the-demise-of-third": {
+   "add": {
+    "target": "T1600",
+    "name": "Weaken Encryption",
+    "plausible_tactics": [
+     "defense-evasion"
+    ],
+    "n_eligible": 78,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1539",
+    "name": "Steal Web Session Cookie",
+    "n_eligible": 1
+   }
+  },
+  "quoteintelligence_2021-06-30_daily-operations-of-a-nigerian": {
+   "add": {
+    "target": "T1580",
+    "name": "Cloud Infrastructure Discovery",
+    "plausible_tactics": [
+     "discovery"
+    ],
+    "n_eligible": 141,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1566",
+    "name": "Phishing",
+    "n_eligible": 2
+   }
+  },
+  "zscaler_2021-09-09_cloudfall-targets-researchers-and-scientists": {
+   "add": {
+    "target": "T1562",
+    "name": "Impair Defenses",
+    "plausible_tactics": [
+     "defense-evasion"
+    ],
+    "n_eligible": 111,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1137",
+    "name": "Office Application Startup",
+    "n_eligible": 7
+   }
+  },
+  "zscaler_2021-09-28_squirrelwaffle-new-loader-delivering-cobalt": {
+   "add": {
+    "target": "T1048",
+    "name": "Exfiltration Over Alternative Protocol",
+    "plausible_tactics": [
+     "exfiltration"
+    ],
+    "n_eligible": 91,
+    "rejected": [
+     "T1497"
+    ],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1059",
+    "name": "Command and Scripting Interpreter",
+    "n_eligible": 8
+   }
+  },
+  "zscaler_2021-10-08_new-trickbot-and-bazarloader-campaigns": {
+   "add": {
+    "target": "T1578",
+    "name": "Modify Cloud Compute Infrastructure",
+    "plausible_tactics": [
+     "defense-evasion"
+    ],
+    "n_eligible": 130,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1027",
+    "name": "Obfuscated Files or Information",
+    "n_eligible": 6
+   }
+  },
+  "zscaler_2021-10-15_atomsilo-ransomware-enters-league-double": {
+   "add": {
+    "target": "T1046",
+    "name": "Network Service Discovery",
+    "plausible_tactics": [
+     "discovery"
+    ],
+    "n_eligible": 115,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1078",
+    "name": "Valid Accounts",
+    "n_eligible": 8
+   }
+  },
+  "zscaler_2021-10-22_new-multiloginbot-phishing-campaign": {
+   "add": {
+    "target": "T1211",
+    "name": "Exploitation for Defense Evasion",
+    "plausible_tactics": [
+     "defense-evasion"
+    ],
+    "n_eligible": 149,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1204",
+    "name": "User Execution",
+    "n_eligible": 5
+   }
+  },
+  "zscaler_2021-11-05_spike-danabot-malware-activity": {
+   "add": {
+    "target": "T1597",
+    "name": "Search Closed Sources",
+    "plausible_tactics": [
+     "reconnaissance"
+    ],
+    "n_eligible": 90,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": null,
+    "name": null,
+    "n_eligible": 0
+   }
+  },
+  "zscaler_2021-11-16_return-emotet-malware": {
+   "add": {
+    "target": "T1580",
+    "name": "Cloud Infrastructure Discovery",
+    "plausible_tactics": [
+     "discovery"
+    ],
+    "n_eligible": 103,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1566",
+    "name": "Phishing",
+    "n_eligible": 2
+   }
+  },
+  "intel471_2020-03-26_analysis-of-an-attempted-attack": {
+   "add": {
+    "target": "T1620",
+    "name": "Reflective Code Loading",
+    "plausible_tactics": [
+     "defense-evasion"
+    ],
+    "n_eligible": 67,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1218",
+    "name": "System Binary Proxy Execution",
+    "n_eligible": 3
+   }
+  },
+  "intel471_2020-07-08_irans-domestic-espionage": {
+   "add": {
+    "target": "T1133",
+    "name": "External Remote Services",
+    "plausible_tactics": [
+     "initial-access"
+    ],
+    "n_eligible": 46,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1566",
+    "name": "Phishing",
+    "n_eligible": 1
+   }
+  },
+  "intel471_2020-10-13_travelex-ddos-attack-lazarus-group": {
+   "add": {
+    "target": "T1531",
+    "name": "Account Access Removal",
+    "plausible_tactics": [
+     "impact"
+    ],
+    "n_eligible": 10,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": null,
+    "name": null,
+    "n_eligible": 0
+   }
+  },
+  "intel471_2020-12-01_ransomware-attack-access-merchants-infostealer": {
+   "add": {
+    "target": "T1040",
+    "name": "Network Sniffing",
+    "plausible_tactics": [
+     "credential-access"
+    ],
+    "n_eligible": 89,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1486",
+    "name": "Data Encrypted for Impact",
+    "n_eligible": 2
+   }
+  },
+  "intel471_2020-12-10_china-cybercrime-undergrond-deepmix-tea": {
+   "add": {
+    "target": "T1078",
+    "name": "Valid Accounts",
+    "plausible_tactics": [
+     "initial-access"
+    ],
+    "n_eligible": 32,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": null,
+    "name": null,
+    "n_eligible": 0
+   }
+  },
+  "intel471_2021-01-15_solarwinds-supply-chain-attack-iran": {
+   "add": {
+    "target": "T1053",
+    "name": "Scheduled Task/Job",
+    "plausible_tactics": [
+     "execution"
+    ],
+    "n_eligible": 112,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1021",
+    "name": "Remote Services",
+    "n_eligible": 3
+   }
+  },
+  "intel471_2021-04-07_ettersilent-maldoc-builder-macro-trickbot": {
+   "add": {
+    "target": "T1578",
+    "name": "Modify Cloud Compute Infrastructure",
+    "plausible_tactics": [
+     "defense-evasion"
+    ],
+    "n_eligible": 71,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1218",
+    "name": "System Binary Proxy Execution",
+    "n_eligible": 5
+   }
+  },
+  "lab52_2019-05-30_leviathan-geostrategy-and-ttp-technical": {
+   "add": {
+    "target": "T1621",
+    "name": "Multi-Factor Authentication Request Generation",
+    "plausible_tactics": [
+     "credential-access"
+    ],
+    "n_eligible": 144,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1046",
+    "name": "Network Service Discovery",
+    "n_eligible": 14
+   }
+  },
+  "lab52_2020-01-13_apt27-rootkit-updates": {
+   "add": {
+    "target": "T1647",
+    "name": "Plist File Modification",
+    "plausible_tactics": [
+     "defense-evasion"
+    ],
+    "n_eligible": 50,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1027",
+    "name": "Obfuscated Files or Information",
+    "n_eligible": 3
+   }
+  },
+  "lab52_2020-02-18_the-role-of-china-in": {
+   "add": {
+    "target": "T1133",
+    "name": "External Remote Services",
+    "plausible_tactics": [
+     "initial-access"
+    ],
+    "n_eligible": 28,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1566",
+    "name": "Phishing",
+    "n_eligible": 1
+   }
+  },
+  "proofpoint_2021-04-15_threat-actors-pair-tax-themed": {
+   "add": {
+    "target": "T1531",
+    "name": "Account Access Removal",
+    "plausible_tactics": [
+     "impact"
+    ],
+    "n_eligible": 62,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1204",
+    "name": "User Execution",
+    "n_eligible": 3
+   }
+  },
+  "proofpoint_2021-05-03_new-variant-buer-loader-written": {
+   "add": {
+    "target": "T1622",
+    "name": "Debugger Evasion",
+    "plausible_tactics": [
+     "defense-evasion"
+    ],
+    "n_eligible": 90,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1547",
+    "name": "Boot or Logon Autostart Execution",
+    "n_eligible": 4
+   }
+  },
+  "proofpoint_2021-05-18_threat-actors-exploit-microsoft-and": {
+   "add": {
+    "target": "T1102",
+    "name": "Web Service",
+    "plausible_tactics": [
+     "command-and-control"
+    ],
+    "n_eligible": 74,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1056",
+    "name": "Input Capture",
+    "n_eligible": 2
+   }
+  },
+  "proofpoint_2021-06-10_ransom-ddos-extortion-actor-fancy": {
+   "add": {
+    "target": "T1491",
+    "name": "Defacement",
+    "plausible_tactics": [
+     "impact"
+    ],
+    "n_eligible": 11,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": null,
+    "name": null,
+    "n_eligible": 0
+   }
+  },
+  "proofpoint_2021-06-17_announcing-proofpoint-information-and-cloud": {
+   "add": {
+    "target": "T1190",
+    "name": "Exploit Public-Facing Application",
+    "plausible_tactics": [
+     "initial-access"
+    ],
+    "n_eligible": 8,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": null,
+    "name": null,
+    "n_eligible": 0
+   }
+  },
+  "proofpoint_2021-07-13_operation-spoofedscholars-conversation-ta453": {
+   "add": {
+    "target": "T1606",
+    "name": "Forge Web Credentials",
+    "plausible_tactics": [
+     "credential-access"
+    ],
+    "n_eligible": 39,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1056",
+    "name": "Input Capture",
+    "n_eligible": 2
+   }
+  },
+  "quoteintelligence_2019-01-21_new-evidence-might-link-lazarus": {
+   "add": {
+    "target": "T1207",
+    "name": "Rogue Domain Controller",
+    "plausible_tactics": [
+     "defense-evasion"
+    ],
+    "n_eligible": 126,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1059",
+    "name": "Command and Scripting Interpreter",
+    "n_eligible": 5
+   }
+  },
+  "quoteintelligence_2020-04-20_winnti-group-insights-from-the": {
+   "add": {
+    "target": "T1053",
+    "name": "Scheduled Task/Job",
+    "plausible_tactics": [
+     "execution",
+     "persistence",
+     "privilege-escalation"
+    ],
+    "n_eligible": 105,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1071",
+    "name": "Application Layer Protocol",
+    "n_eligible": 3
+   }
+  },
+  "quoteintelligence_2020-08-07_blackwater-malware-leveraging-beirut-tragedy": {
+   "add": {
+    "target": "T1124",
+    "name": "System Time Discovery",
+    "plausible_tactics": [
+     "discovery"
+    ],
+    "n_eligible": 103,
+    "rejected": [
+     "T1648"
+    ],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1105",
+    "name": "Ingress Tool Transfer",
+    "n_eligible": 5
+   }
+  },
+  "zscaler_2020-07-10_deep-dive-m00nd3v-logger": {
+   "add": {
+    "target": "T1610",
+    "name": "Deploy Container",
+    "plausible_tactics": [
+     "defense-evasion",
+     "execution"
+    ],
+    "n_eligible": 122,
+    "rejected": [
+     "T1622"
+    ],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1566",
+    "name": "Phishing",
+    "n_eligible": 13
+   }
+  },
+  "zscaler_2020-07-17_new-voicemail-themed-phishing-attacks": {
+   "add": {
+    "target": "T1197",
+    "name": "BITS Jobs",
+    "plausible_tactics": [
+     "defense-evasion"
+    ],
+    "n_eligible": 96,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1140",
+    "name": "Deobfuscate/Decode Files or Information",
+    "n_eligible": 2
+   }
+  },
+  "zscaler_2020-08-14_purplewave-new-infostealer-russia": {
+   "add": {
+    "target": "T1219",
+    "name": "Remote Access Software",
+    "plausible_tactics": [
+     "command-and-control"
+    ],
+    "n_eligible": 136,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1105",
+    "name": "Ingress Tool Transfer",
+    "n_eligible": 10
+   }
+  },
+  "zscaler_2020-09-16_malware-leveraging-xml-rpc-vulnerability": {
+   "add": {
+    "target": "T1555",
+    "name": "Credentials from Password Stores",
+    "plausible_tactics": [
+     "credential-access"
+    ],
+    "n_eligible": 118,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1082",
+    "name": "System Information Discovery",
+    "n_eligible": 3
+   }
+  },
+  "zscaler_2020-09-29_spear-phishing-campaign-delivers-buer": {
+   "add": {
+    "target": "T1571",
+    "name": "Non-Standard Port",
+    "plausible_tactics": [
+     "command-and-control"
+    ],
+    "n_eligible": 127,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1071",
+    "name": "Application Layer Protocol",
+    "n_eligible": 5
+   }
+  },
+  "zscaler_2020-09-29_targeted-attacks-oil-and-gas": {
+   "add": {
+    "target": "T1010",
+    "name": "Application Window Discovery",
+    "plausible_tactics": [
+     "discovery"
+    ],
+    "n_eligible": 129,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1566",
+    "name": "Phishing",
+    "n_eligible": 16
+   }
+  },
+  "zscaler_2020-11-03_election-2020-themed-scams-and": {
+   "add": {
+    "target": "T1587",
+    "name": "Develop Capabilities",
+    "plausible_tactics": [
+     "resource-development"
+    ],
+    "n_eligible": 23,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1566",
+    "name": "Phishing",
+    "n_eligible": 1
+   }
+  },
+  "zscaler_2020-12-22_hitchhikers-guide-solarwinds-incident-response": {
+   "add": {
+    "target": "T1547",
+    "name": "Boot or Logon Autostart Execution",
+    "plausible_tactics": [
+     "persistence",
+     "privilege-escalation"
+    ],
+    "n_eligible": 114,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1136",
+    "name": "Create Account",
+    "n_eligible": 2
+   }
+  },
+  "zscaler_2021-01-08_ransomware-delivered-using-rdp-brute": {
+   "add": {
+    "target": "T1535",
+    "name": "Unused/Unsupported Cloud Regions",
+    "plausible_tactics": [
+     "defense-evasion"
+    ],
+    "n_eligible": 153,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1490",
+    "name": "Inhibit System Recovery",
+    "n_eligible": 7
+   }
+  },
+  "zscaler_2021-04-14_look-hydrojiin-campaign": {
+   "add": {
+    "target": "T1092",
+    "name": "Communication Through Removable Media",
+    "plausible_tactics": [
+     "command-and-control"
+    ],
+    "n_eligible": 146,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1573",
+    "name": "Encrypted Channel",
+    "n_eligible": 10
+   }
+  },
+  "zscaler_2021-05-05_catching-rats-over-custom-protocols": {
+   "add": {
+    "target": "T1539",
+    "name": "Steal Web Session Cookie",
+    "plausible_tactics": [
+     "credential-access"
+    ],
+    "n_eligible": 129,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1115",
+    "name": "Clipboard Data",
+    "n_eligible": 11
+   }
+  }
+ },
+ "reviewed": "2026-11-10T17:12:21Z"
+}

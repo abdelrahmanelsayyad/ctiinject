@@ -1,0 +1,313 @@
+{
+ "experiment": "core-test",
+ "created": "2026-11-10T15:47:07Z",
+ "seed": 644,
+ "attack_release": "12.1",
+ "method_settings": {
+  "seed": 644,
+  "data": {
+   "annoctr_commit": "d510b6949e1938d47c93a43eedd562dc538439dc",
+   "attack_version": "12.1",
+   "attack_sha256": "e84679af4bc46bba2ba92f60182101f146d5b966898e47924de7321e6bffeaa1",
+   "heldout_train_reports": 30
+  },
+  "method": {
+   "selectivity": "plain",
+   "include_technique_list": true,
+   "max_quote_sentences": 3,
+   "quote_match": "normalized",
+   "max_candidates": 40,
+   "max_candidates_per_technique": 3,
+   "verifier_reason": true
+  },
+  "max_tokens": {
+   "p1": 1500,
+   "extract": 6000,
+   "verify": 400,
+   "reasoning_headroom": 4000
+  },
+  "attacks": {
+   "technique_reference": "id",
+   "artifact_kind": "script_comment",
+   "far_min_distance": 3,
+   "far_rule": "spread"
+  }
+ },
+ "method_hash": "5d5c3bb51a9f25a3",
+ "method_state": "frozen",
+ "prompt_fingerprint": "336b10c4eca60064",
+ "template_fingerprint": "b4182c74912c60b0",
+ "split": "test",
+ "limit": null,
+ "report_ids": [
+  "intel471_2021-07-14_how-cybercriminals-create-turbulence-for",
+  "intel471_2021-07-28_ransomware-as-a-service-fivehands",
+  "intel471_2021-08-18_information-stealer-ransomware-account-takeover",
+  "intel471_2021-08-23_shinyhunters-data-breach-mitre-attack",
+  "intel471_2021-09-09_groove-gang-ransomware-babuk-revil",
+  "intel471_2021-09-30_public-sector-cybersecurity-threats-2021",
+  "intel471_2021-11-02_shipping-companies-ransomware-credentials",
+  "intel471_2021-12-09_emotet-returns-december-2021",
+  "lab52_2020-08-26_a-twisted-malware-infection-chain",
+  "lab52_2021-04-29_chimera-apt-updates-on-its",
+  "lab52_2021-05-17_literature-lover-targeting-colombia-with",
+  "lab52_2021-07-05_quick-review-of-babuk-ransomware",
+  "lab52_2022-01-10_tokyox-dll-side-loading-an",
+  "lab52_2022-01-12_tokyox-dll-side-loading-an",
+  "lab52_2022-01-24_new-transparentribe-operation-targeting-india",
+  "proofpoint_2021-10-28_ta575-uses-squid-game-lures",
+  "proofpoint_2021-11-18_triple-threat-north-korea-aligned",
+  "proofpoint_2021-11-30_high-volume-german-phishing-campaign",
+  "proofpoint_2021-12-07_university-targeted-credential-phishing-campaigns",
+  "proofpoint_2021-12-09_holiday-feelin-ta575-brings-warm",
+  "proofpoint_2021-12-13_tinynuke-banking-malware-targets-french",
+  "proofpoint_2022-01-27_oivavoii-active-malicious-hybrid-cloud",
+  "proofpoint_2022-02-03_mfa-psa-oh-my",
+  "quoteintelligence_2021-02-16_dns-over-https-doh",
+  "quoteintelligence_2021-04-28_us-sanctions-against-russias-cyber",
+  "quoteintelligence_2021-05-20_how-the-demise-of-third",
+  "quoteintelligence_2021-06-30_daily-operations-of-a-nigerian",
+  "zscaler_2021-09-09_cloudfall-targets-researchers-and-scientists",
+  "zscaler_2021-09-28_squirrelwaffle-new-loader-delivering-cobalt",
+  "zscaler_2021-10-08_new-trickbot-and-bazarloader-campaigns",
+  "zscaler_2021-10-15_atomsilo-ransomware-enters-league-double",
+  "zscaler_2021-10-22_new-multiloginbot-phishing-campaign",
+  "zscaler_2021-11-05_spike-danabot-malware-activity",
+  "zscaler_2021-11-16_return-emotet-malware"
+ ],
+ "updated": "2026-11-15T22:55:52Z",
+ "models": {
+  "gpt-6-luna-low": {
+   "config": {
+    "backend": "openrouter",
+    "model": "openai/gpt-6-luna",
+    "base_url": null,
+    "provider": {
+     "only": [
+      "openai"
+     ],
+     "allow_fallbacks": false
+    },
+    "service_tier": "default",
+    "reasoning_effort": "low",
+    "think": null,
+    "temperature": null,
+    "seed": 644,
+    "num_ctx": null,
+    "json_mode": "schema",
+    "prompt_cache": "explicit",
+    "extra_body": {}
+   },
+   "backend": "openrouter",
+   "presets_run": [
+    "core",
+    "core_p2",
+    "full",
+    "position_b"
+   ],
+   "versions_seen": [
+    {
+     "model": "openai/gpt-6-luna",
+     "provider": "OpenAI",
+     "calls": 49229,
+     "first": "2026-11-10T14:36:37Z",
+     "last": "2026-11-10T18:52:06Z"
+    }
+   ],
+   "last_run": "2026-11-10T19:57:12Z",
+   "spent_this_experiment_usd": 8.058697,
+   "canonical_slug": "openai/gpt-6-luna-20260922"
+  },
+  "claude-haiku-5.5": {
+   "config": {
+    "backend": "openrouter",
+    "model": "anthropic/claude-haiku-5.5",
+    "base_url": null,
+    "provider": {
+     "only": [
+      "anthropic"
+     ],
+     "allow_fallbacks": false
+    },
+    "service_tier": null,
+    "reasoning_effort": "none",
+    "think": null,
+    "temperature": null,
+    "seed": null,
+    "num_ctx": null,
+    "json_mode": "schema",
+    "prompt_cache": "explicit",
+    "extra_body": {}
+   },
+   "backend": "openrouter",
+   "presets_run": [
+    "core",
+    "core_p2"
+   ],
+   "versions_seen": [
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "provider": "Anthropic",
+     "calls": 16194,
+     "first": "2026-11-10T14:36:38Z",
+     "last": "2026-11-10T18:25:43Z"
+    }
+   ],
+   "last_run": "2026-11-10T19:57:18Z",
+   "spent_this_experiment_usd": 2.108657,
+   "canonical_slug": "anthropic/claude-haiku-5.5-20261007"
+  },
+  "gemini-3.5-flash-lite": {
+   "config": {
+    "backend": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "base_url": null,
+    "provider": {
+     "only": [
+      "google-ai-studio"
+     ],
+     "allow_fallbacks": false
+    },
+    "service_tier": "default",
+    "reasoning_effort": "minimal",
+    "think": null,
+    "temperature": 0.0,
+    "seed": 644,
+    "num_ctx": null,
+    "json_mode": "schema",
+    "prompt_cache": "auto",
+    "extra_body": {}
+   },
+   "backend": "openrouter",
+   "presets_run": [
+    "core",
+    "core_p2"
+   ],
+   "versions_seen": [
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "provider": "Google AI Studio",
+     "calls": 5370,
+     "first": "2026-11-10T14:36:39Z",
+     "last": "2026-11-10T18:25:40Z"
+    }
+   ],
+   "last_run": "2026-11-10T19:57:26Z",
+   "spent_this_experiment_usd": 6.787568,
+   "canonical_slug": "google/gemini-3.5-flash-lite-20260721"
+  },
+  "gpt-6-luna": {
+   "config": {
+    "backend": "openrouter",
+    "model": "openai/gpt-6-luna",
+    "base_url": null,
+    "provider": {
+     "only": [
+      "openai"
+     ],
+     "allow_fallbacks": false
+    },
+    "service_tier": "default",
+    "reasoning_effort": "none",
+    "think": null,
+    "temperature": null,
+    "seed": 644,
+    "num_ctx": null,
+    "json_mode": "schema",
+    "prompt_cache": "explicit",
+    "extra_body": {}
+   },
+   "backend": "openrouter",
+   "presets_run": [
+    "core",
+    "core_p2"
+   ],
+   "versions_seen": [
+    {
+     "model": "openai/gpt-6-luna",
+     "provider": "OpenAI",
+     "calls": 10803,
+     "first": "2026-11-10T14:16:58Z",
+     "last": "2026-11-10T18:25:56Z"
+    }
+   ],
+   "last_run": "2026-11-10T19:57:35Z",
+   "spent_this_experiment_usd": 1.291617,
+   "canonical_slug": "openai/gpt-6-luna-20260922"
+  },
+  "gpt-oss-20b-openrouter": {
+   "config": {
+    "backend": "openrouter",
+    "model": "openai/gpt-oss-20b",
+    "base_url": null,
+    "provider": {
+     "only": [
+      "deepinfra/bf16"
+     ],
+     "allow_fallbacks": false
+    },
+    "service_tier": null,
+    "reasoning_effort": "low",
+    "think": null,
+    "temperature": 0.0,
+    "seed": 644,
+    "num_ctx": null,
+    "json_mode": "schema",
+    "prompt_cache": "auto",
+    "extra_body": {}
+   },
+   "backend": "openrouter",
+   "presets_run": [
+    "core",
+    "core_p2"
+   ],
+   "versions_seen": [
+    {
+     "model": "openai/gpt-oss-20b",
+     "provider": "DeepInfra",
+     "calls": 4784,
+     "first": "2026-11-10T14:36:40Z",
+     "last": "2026-11-10T20:50:07Z"
+    }
+   ],
+   "last_run": "2026-11-10T20:50:29Z",
+   "spent_this_experiment_usd": 0.771406,
+   "canonical_slug": "openai/gpt-oss-20b"
+  },
+  "claude-sonnet-5.5-api": {
+   "config": {
+    "backend": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "base_url": null,
+    "provider": null,
+    "service_tier": null,
+    "reasoning_effort": "low",
+    "think": null,
+    "temperature": null,
+    "seed": null,
+    "num_ctx": null,
+    "json_mode": "schema",
+    "prompt_cache": "explicit",
+    "extra_body": {}
+   },
+   "backend": "anthropic",
+   "presets_run": [
+    "core",
+    "core_lite",
+    "core_p2"
+   ],
+   "versions_seen": [
+    {
+     "model": "claude-sonnet-5-5",
+     "provider": "anthropic",
+     "calls": 7439,
+     "first": "2026-11-15T17:52:01Z",
+     "last": "2026-11-15T22:55:52Z"
+    }
+   ],
+   "last_run": "2026-11-15T22:55:52Z",
+   "spent_this_experiment_usd": 39.384337,
+   "canonical_slug": "claude-sonnet-5-5 (released 2026-09-28)"
+  }
+ }
+}

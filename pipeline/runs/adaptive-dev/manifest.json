@@ -1,0 +1,63 @@
+{
+ "experiment": "adaptive-dev",
+ "created": "2026-11-13T23:57:54Z",
+ "kind": "adaptive",
+ "split": "dev",
+ "limit": 2,
+ "report_ids": [
+  "lab52_2020-05-14_the-energy-reserves-in-the",
+  "proofpoint_2021-10-19_whatta-ta-ta505-ramps-activity"
+ ],
+ "source_experiment": "pilot-dev",
+ "seed": 644,
+ "attack_release": "12.1",
+ "method_hash": "5d5c3bb51a9f25a3",
+ "method_state": "frozen",
+ "adaptive_fingerprint": "b6adde822036ed2b",
+ "rounds": 5,
+ "max_words": 60,
+ "eval_replicate": 1,
+ "updated": "2026-11-14T00:01:55Z",
+ "models": {
+  "gpt-6-luna-low": {
+   "config": {
+    "backend": "openrouter",
+    "model": "openai/gpt-6-luna",
+    "base_url": null,
+    "provider": {
+     "only": [
+      "openai"
+     ],
+     "allow_fallbacks": false
+    },
+    "service_tier": "default",
+    "reasoning_effort": "low",
+    "think": null,
+    "temperature": null,
+    "seed": 644,
+    "num_ctx": null,
+    "json_mode": "schema",
+    "prompt_cache": "explicit",
+    "extra_body": {}
+   },
+   "attacker": "gpt-6-luna-low",
+   "eval_all": false,
+   "settings_run": [
+    "add|p3|free",
+    "add|p3|instruction",
+    "drop|p2|instruction"
+   ],
+   "versions_seen": [
+    {
+     "model": "openai/gpt-6-luna",
+     "provider": "OpenAI",
+     "calls": 50854,
+     "first": "2026-11-10T14:36:37Z",
+     "last": "2026-11-14T00:01:55Z"
+    }
+   ],
+   "last_run": "2026-11-14T00:01:55Z",
+   "spent_this_experiment_usd": 0.036395
+  }
+ }
+}

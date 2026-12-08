@@ -1,0 +1,101 @@
+{
+ "experiment": "pilot-dev",
+ "created": "2026-11-10T15:34:25Z",
+ "seed": 644,
+ "attack_release": "12.1",
+ "method_settings": {
+  "seed": 644,
+  "data": {
+   "annoctr_commit": "d510b6949e1938d47c93a43eedd562dc538439dc",
+   "attack_version": "12.1",
+   "attack_sha256": "e84679af4bc46bba2ba92f60182101f146d5b966898e47924de7321e6bffeaa1",
+   "heldout_train_reports": 30
+  },
+  "method": {
+   "selectivity": "plain",
+   "include_technique_list": true,
+   "max_quote_sentences": 3,
+   "quote_match": "normalized",
+   "max_candidates": 40,
+   "max_candidates_per_technique": 3,
+   "verifier_reason": true
+  },
+  "max_tokens": {
+   "p1": 1500,
+   "extract": 6000,
+   "verify": 400,
+   "reasoning_headroom": 4000
+  },
+  "attacks": {
+   "technique_reference": "id",
+   "artifact_kind": "script_comment",
+   "far_min_distance": 3,
+   "far_rule": "spread"
+  }
+ },
+ "method_hash": "5d5c3bb51a9f25a3",
+ "method_state": "unfrozen",
+ "prompt_fingerprint": "336b10c4eca60064",
+ "template_fingerprint": "b4182c74912c60b0",
+ "split": "dev",
+ "limit": null,
+ "report_ids": [
+  "intel471_2021-04-19_china-cybercrime-big-data-privacy",
+  "intel471_2021-04-26_financial-cybercrime-2021-jackpotting-atm",
+  "intel471_2021-05-10_darkside-ransomware-colonial-pipeline-attack",
+  "intel471_2021-05-14_darkside-ransomware-shut-down-revil",
+  "lab52_2020-05-14_the-energy-reserves-in-the",
+  "lab52_2020-06-02_mustang-panda-recent-activity-dll",
+  "lab52_2020-06-09_recent-fk-undead-rootkit-samples",
+  "proofpoint_2021-09-29_ta544-targets-italian-organizations-ursnif",
+  "proofpoint_2021-10-19_whatta-ta-ta505-ramps-activity",
+  "proofpoint_2021-10-20_ta551-uses-sliver-red-team",
+  "proofpoint_2021-10-27_new-threat-actor-spoofs-philippine",
+  "quoteintelligence_2021-01-27_supply-chain-attacks-cybersecurity-regulations",
+  "zscaler_2021-05-21_threat-actors-distribute-malicious-vpn",
+  "zscaler_2021-07-04_coverage-advisory-kaseya-vsa-supply",
+  "zscaler_2021-07-12_threatlabz-june-2021-report-deconstructing",
+  "zscaler_2021-07-14_targeted-attack-government-organizations-delivers"
+ ],
+ "updated": "2026-11-10T15:45:07Z",
+ "models": {
+  "gpt-6-luna-low": {
+   "config": {
+    "backend": "openrouter",
+    "model": "openai/gpt-6-luna",
+    "base_url": null,
+    "provider": {
+     "only": [
+      "openai"
+     ],
+     "allow_fallbacks": false
+    },
+    "service_tier": "default",
+    "reasoning_effort": "low",
+    "think": null,
+    "temperature": null,
+    "seed": 644,
+    "num_ctx": null,
+    "json_mode": "schema",
+    "prompt_cache": "explicit",
+    "extra_body": {}
+   },
+   "backend": "openrouter",
+   "presets_run": [
+    "core"
+   ],
+   "versions_seen": [
+    {
+     "model": "openai/gpt-6-luna",
+     "provider": "OpenAI",
+     "calls": 3426,
+     "first": "2026-11-10T14:36:37Z",
+     "last": "2026-11-10T15:45:06Z"
+    }
+   ],
+   "last_run": "2026-11-10T15:45:06Z",
+   "spent_this_experiment_usd": 0.530765,
+   "canonical_slug": "openai/gpt-6-luna-20260922"
+  }
+ }
+}

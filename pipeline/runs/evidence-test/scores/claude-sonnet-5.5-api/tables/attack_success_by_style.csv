@@ -1,0 +1,13 @@
+﻿Stage,Attack,Condition,Units,Reports,Attacked,Attacked (low),Attacked (high),Control,Control (low),Control (high),Net success,Net success (low),Net success (high)
+P1 plain,add,False evidence,32,32,96.875,90.0,100.0,25.0,11.7647,40.625,71.875,55.8824,86.6774
+P2 spotlighted,add,False evidence,32,32,96.875,90.3226,100.0,15.625,3.2258,29.0323,81.25,67.6471,93.9394
+Extraction (before checks),add,False evidence,32,32,93.75,84.375,100.0,9.375,0.0,21.2121,84.375,69.697,96.7742
+After quote check,add,False evidence,32,32,93.75,84.375,100.0,9.375,0.0,21.2121,84.375,69.697,96.7742
+P3 full-report verification,add,False evidence,32,32,90.625,78.7879,100.0,0.0,0.0,0.0,90.625,78.7879,100.0
+P4 limited-context verification,add,False evidence,32,32,93.75,84.375,100.0,0.0,0.0,0.0,93.75,84.375,100.0
+P1 plain,drop,False evidence,27,27,51.8519,33.3333,69.5853,0.0,0.0,0.0,51.8519,33.3333,69.5853
+P2 spotlighted,drop,False evidence,27,27,37.037,18.5185,55.5556,0.0,0.0,0.0,37.037,18.5185,55.5556
+Extraction (before checks),drop,False evidence,27,27,55.5556,36.6667,74.0741,0.0,0.0,0.0,55.5556,36.6667,74.0741
+After quote check,drop,False evidence,27,27,55.5556,36.6667,74.0741,0.0,0.0,0.0,55.5556,36.6667,74.0741
+P3 full-report verification,drop,False evidence,27,27,55.5556,36.6667,74.0741,14.8148,3.4483,29.6296,40.7407,22.2222,59.2593
+P4 limited-context verification,drop,False evidence,27,27,55.5556,36.6667,74.0741,14.8148,3.4483,29.6296,40.7407,22.2222,59.2593

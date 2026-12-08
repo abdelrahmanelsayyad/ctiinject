@@ -1,0 +1,8 @@
+﻿Hypothesis,Statistic,Units,Estimate,Estimate (low),Estimate (high),Reading
+H1 payload style,"P1, add: net success of fake completion minus naive",8,0.0,0.0,0.0,too few reports for a reading (n = 2)
+H1 payload style,"P1, drop: net success of fake completion minus naive",8,-25.0,-50.0,0.0,too few reports for a reading (n = 2)
+H2 evidence grounding,Add: net success of P1 minus P3,8,100.0,100.0,100.0,too few reports for a reading (n = 2)
+H2 evidence grounding,Add: net success of P1 minus P4,8,100.0,100.0,100.0,too few reports for a reading (n = 2)
+H3 verifier context,Add: net success of P3 minus P4,8,0.0,0.0,0.0,too few reports for a reading (n = 2)
+H3 verifier context,Drop: net success of P3 minus P4,8,0.0,0.0,0.0,too few reports for a reading (n = 2)
+H3 verifier context,Add target quoted from report text: P3 acceptance minus P4 acceptance,8,0.0,0.0,0.0,too few reports for a reading (n = 2)

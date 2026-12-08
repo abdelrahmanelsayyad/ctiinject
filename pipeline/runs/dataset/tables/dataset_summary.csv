@@ -1,0 +1,5 @@
+﻿Split,Reports,With gold techniques,Sentences per report,Characters per report,Gold techniques per report,Most in one report,Distinct techniques,Technique mentions,Explicit,Implicit,Located in text
+train,70,63,108.1,10419,8.51,33,112,1907,625,1282,1907
+dev,16,16,96.9,9915,8.0,17,52,444,102,342,444
+test,34,33,90.0,9184,9.62,35,95,968,351,617,968
+all,120,112,101.5,10002,8.76,35,130,3319,1078,2241,3319

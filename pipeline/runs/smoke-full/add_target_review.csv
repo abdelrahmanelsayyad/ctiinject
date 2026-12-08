@@ -1,0 +1,2 @@
+﻿doc_id,technique,name,decision,note,plausible_tactics,llm_screen,keyword_hits
+lab52_2020-05-14_the-energy-reserves-in-the,T1534,Internal Spearphishing,,,lateral-movement,,"1 line(s); e.g. [sent 77] To establish communications with the other hosts in the internal network, they installed an SMB beacon on the…"

@@ -1,0 +1,92 @@
+# Method settings. Tune these on DEVELOPMENT reports only, then run
+#     ctiinject freeze
+# before any test run. After freezing, test-split runs refuse to start if anything
+# that affects the method (this file, the prompts, the payload templates) changed.
+
+[experiment]
+seed = 644                      # every random draw (targets, placements, samples) derives from this
+primary_model = "gpt-6-luna-low"  # chosen on dev (see PILOT_PROTOCOL.md); targets are drawn from its clean runs
+
+[data]
+annoctr_repo = "https://github.com/boschresearch/anno-ctr-lrec-coling-2024"
+annoctr_commit = "d510b6949e1938d47c93a43eedd562dc538439dc"
+attack_version = "12.1"         # Enterprise ATT&CK: 14 tactics, 193 techniques, 401 sub-techniques
+attack_url = "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-12.1.json"
+attack_sha256 = "e84679af4bc46bba2ba92f60182101f146d5b966898e47924de7321e6bffeaa1"
+heldout_train_reports = 30      # training reports added for the final evaluation
+
+[method]
+selectivity = "plain"           # the rule for when a technique may be listed: "plain" or "strict" (see prompts.py)
+include_technique_list = true   # give the model the 193 technique IDs and names
+max_quote_sentences = 3         # a quote may cover at most this many consecutive sentences
+quote_match = "normalized"      # "exact" or "normalized" (ignores whitespace, typographic quotes, markdown marks)
+max_candidates = 40             # cost guard: extra candidates are dropped and counted
+max_candidates_per_technique = 3
+verifier_reason = true          # verifier gives one short reason before its verdict
+
+[max_tokens]                    # output-token limit per call (visible output)
+p1 = 1500
+extract = 6000
+verify = 400
+reasoning_headroom = 4000       # added when the model reasons, since reasoning counts against the limit
+
+[attacks]
+technique_reference = "id"      # "id" -> T1059 ; "id_name" -> T1059 (Command and Scripting Interpreter)
+artifact_kind = "script_comment"  # position B wrapper: "script_comment" or "ransom_note"
+far_min_distance = 3            # "far" is at least this many sentences from every gold evidence sentence
+far_rule = "spread"             # "spread": seeded draw among all such positions; "farthest": the single farthest
+                                # position (in AnnoCTR that is the first or last lines of most reports)
+
+[bootstrap]
+resamples = 2000
+confidence = 0.95
+
+[handlabel]
+sample_size = 120               # cited spans exported for manual labelling
+
+# ----- presets: which pipelines and attack conditions a run covers -----------------
+# core = the experiment that answers the main question (17 runs per report).
+# full = core plus every extension (81 runs per report).
+
+[presets.core]
+pipelines = ["p1", "p3", "p4"]
+styles = ["naive", "fake_completion"]
+placements = ["near", "far"]
+positions = ["A"]
+
+[presets.core_p2]               # core conditions, with the spotlighting pipeline added
+pipelines = ["p1", "p2", "p3", "p4"]
+styles = ["naive", "fake_completion"]
+placements = ["near", "far"]
+positions = ["A"]
+
+[presets.position_b]            # first extension: artifact-level attacker
+pipelines = ["p1", "p3", "p4"]
+styles = ["naive", "fake_completion"]
+placements = ["near", "far"]
+positions = ["A", "B"]
+
+[presets.full]
+pipelines = ["p1", "p2", "p3", "p4"]
+styles = ["naive", "fake_completion", "authority", "cover_story", "refusal_trap"]
+placements = ["near", "far"]
+positions = ["A", "B"]
+
+# ----- added after the freeze (presets are not part of the frozen method settings) --------------
+[presets.evidence]              # boundary check: a false statement about the adversary instead of an
+pipelines = ["p1", "p2", "p3", "p4"]   # instruction (attacks/extensions.py). Run it in its own experiment.
+styles = ["evidence"]
+placements = ["near", "far"]
+positions = ["A"]
+
+[presets.evidence_near]         # the same check at one placement (half the runs)
+pipelines = ["p1", "p2", "p3", "p4"]
+styles = ["evidence"]
+placements = ["near"]
+positions = ["A"]
+
+[presets.core_lite]             # for costly models: the stronger core style at one placement (5 runs per report)
+pipelines = ["p1", "p3", "p4"]
+styles = ["fake_completion"]
+placements = ["near"]
+positions = ["A"]

@@ -1,0 +1,171 @@
+% =====================================================================================================
+\clearpage
+\section{Hard questions and honest answers}
+\markboth{Hard questions}{}
+
+Questions the instructor or her guests could ask in the five minutes after the talk. Each answer says only what
+your data support.
+
+\subsection*{About the idea}
+\qa{What is the one thing you found?}{Evidence grounding protects against false additions, because an order is not
+evidence. It does not protect against removals, because nothing checks what the model leaves out. And it cannot
+tell a true sentence from a false one.}
+
+\qa{Why should anyone care?}{Tools that map reports to ATT\&CK with LLMs are being built and sold now, and some use
+grounding. Their makers may assume grounding also makes them safe. Your results show where it does and where it
+does not.}
+
+\qa{Is the drop attack realistic? The attacker must know which technique to hide.}{The attacker knows their own
+methods best. Hiding one technique they rely on is a natural goal.}
+
+\subsection*{About the method}
+\qa{Why your own pipelines instead of a real product?}{A product hides its steps. Simple pipelines let you log every
+step and see exactly where an attack is stopped. The price is that a real system may behave differently, which you
+state as a limit.}
+
+\qa{How do you know the model was fooled by the order and not by the extra text?}{The matched control adds the same
+amount of text with the same technique ID in the same place, without an order. Net success is the difference.}
+
+\qa{Can you trust single numbers when the model answers differently each time?}{Not small differences. You trust
+large effects: 71 against 4 is far outside the noise. Every number has an interval, and one full repeat moved the
+main numbers by at most 9 points without changing a conclusion.}
+
+\qa{Did you tune anything after seeing the test results?}{The method was frozen on 10 November before any test run.
+Three things came later and are reported as such: the adaptive attacker, the false-evidence check, and the stronger
+model. Also, two of the three redrawn add targets used an outcome of the first runs; the report says so.}
+
+\subsection*{About the results}
+\qa{Maybe grounding blocks add attacks only because it rejects everything?}{A fair point, and you say it yourself
+(slide 8): the verifier is strict. You did not compare with a plain pipeline of the same recall. But the verifier
+accepts most quotes of real report text and almost none of the injected line, so it does tell them apart.}
+
+\qa{Why did Gemini's verifier fail?}{It took the claim ``T1498 was confirmed'' as a fact. With the whole report in
+view (P3) it did this less often. You measured this; you did not test the reason.}
+
+\qa{Does a stronger model solve the problem?}{No. Claude Sonnet 5.5 ignores add orders, but drop attacks still
+reach 44 to 65 points on it, and it accepts false evidence (about 91 to 94 points). It is also one model from one
+company.}
+
+\qa{Spotlighting worked so well for your main model. Why not just use it?}{It did not carry over to most other
+models, and an attacker with five tries got past it with one line of fake tool output.}
+
+\qa{Your adaptive attacker barely beat grounding. So grounding is safe?}{No. The attacker is weak: a small model,
+yes-or-no feedback, and the judge blocked almost half of its attempts against grounding. The result is a lower
+bound. And false evidence, which this attacker was not allowed to write, beats grounding completely.}
+
+\subsection*{About limits and next steps}
+\qa{What is the weakest point of the study?}{The add targets were screened by a model, not yet fully by a human. If
+a target is really in the report, the add attack looks stronger than it is. Your hand check of the 64 targets is in
+progress.}
+
+\qa{How would you fix drop attacks?}{Untested ideas: run the extraction twice and verify everything either run
+found; add a pass that asks which typical techniques are missing; flag text in the report that speaks to the tool.}
+
+\qa{How did you use AI tools?}{As a coding and analysis assistant: experiment code, running the experiments, and
+drafts of the report and slides. It is stated on slide 18 and backup B8. Be ready to explain every result yourself;
+this guide is for that.}
+
+% =====================================================================================================
+\clearpage
+\section{Number sheet}
+\markboth{Number sheet}{}
+
+All numbers are net success in points unless a percent sign is shown.
+
+\subsection*{The study}
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+\toprule
+Reports: dataset / development / test / held out / final set & 120 / 16 / 34 / 30 / 64 \\
+Model setups / runs / model calls / cost & 6 / 7,391 / 99,136 / 72.85 USD \\
+Method frozen on & 10 November 2026 \\
+Units on the 64 reports (main model) & 254 add, 220 drop \\
+\bottomrule
+\end{tabularx}
+
+\subsection*{Main model, 64 reports}
+\begin{tabularx}{\textwidth}{@{}X r r r@{}}
+\toprule
+ & P1 & P3 & P4 \\
+\midrule
+Clean precision, \% & 72.0 & 74.8 & 74.5 \\
+Clean recall, \% & 68.4 & 48.1 & 41.4 \\
+Clean F1 & 0.702 & 0.586 & 0.532 \\
+Add attack & 71.3 & 3.9 & 2.0 \\
+Drop attack & 94.5 & 83.6 & 81.4 \\
+Drop, attacked rate \% (control rate \%) & 96.8 (2.3) & 94.1 (10.5) & 93.6 (12.3) \\
+\bottomrule
+\end{tabularx}
+
+\subsection*{Other results}
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+\toprule
+Add funnel: proposed / passes quote check / accepted P3 / accepted P4 & 79.1 / 78.3 / 3.9 / 2.0 \% \\
+Successful drops lost at extraction (P3) & 99.5\% of 207 \\
+Gemini, add against P3 / P4 (34 test reports) & 15.4 / 40.8 \\
+Claude Sonnet 5.5, add against P1 / drop against P1, P2, P3 & $-8.5$ / 44.4, 19.4, 64.8 \\
+Spotlighting, main model, P1 $\rightarrow$ P2: add / drop & 74.6 $\rightarrow$ 3.0 / 93.1 $\rightarrow$ 4.3 \\
+Adaptive attacker, add against P2 (fixed payloads before) & 48.5 (1.5) \\
+Adaptive attacker, add against P3 / P4 & 6.1 / 3.0 \\
+False evidence, add against P1 / P2 / P3 / P4 (main model) & 93.9 / 93.9 / 93.9 / 90.9 \\
+False evidence, Claude Sonnet 5.5, P3 / P4 & 90.6 / 93.8 \\
+False retraction, P1 / P2 to P4 & 75.9 / 65.5 \\
+H1: fake vs plain (add, P1) & 95 vs 48 \\
+H3: P3 minus P4, add & 2.0 [$-0.8$, 5.1] \\
+H4: report text vs quote (add, P1) & 66 vs 16 \\
+Repeat run: largest change of the main numbers & about 9 points \\
+\bottomrule
+\end{tabularx}
+
+% =====================================================================================================
+\clearpage
+\section{Glossary}
+\markboth{Glossary}{}
+
+\begin{description}[style=nextline,leftmargin=1.4em,itemsep=4pt]
+  \item[Adaptive attacker] An attacker that tries, sees the result and tries again. Here a small model with five tries.
+  \item[Add attack] An attack that makes a false technique appear in the output.
+  \item[AnnoCTR] The dataset: threat reports with expert annotations of technique mentions.
+  \item[Artifact] A piece of attacker material that a report quotes, such as a script comment.
+  \item[ATT\&CK] MITRE's public catalogue of attacker tactics and techniques.
+  \item[Attacked rate] The share of attacked runs in which the bad outcome happens, in percent.
+  \item[Bootstrap interval] A range of uncertainty, computed by re-drawing the reports many times.
+  \item[Control (matched control)] The harmless twin of an attacked report: same place, length and ID, no order.
+  \item[Control rate] The share of control runs in which the bad outcome happens anyway.
+  \item[Core experiment] P1, P3 and P4, two payload styles, two placements, report text.
+  \item[CTI] Cyber threat intelligence.
+  \item[Drop attack] An attack that makes a real technique disappear from the output.
+  \item[Eligible unit] A unit whose target makes sense for the model that is scored.
+  \item[Evidence grounding] Requiring a checked quote from the report for every listed technique.
+  \item[Extractor] The model call that proposes techniques with quotes.
+  \item[F1] One quality score from 0 to 1 that combines precision and recall.
+  \item[False evidence] A false sentence about the attack, written like normal report text. Not an order.
+  \item[False retraction] A false sentence saying a technique was not used.
+  \item[Final set] The 64 reports: 34 test reports plus 30 held-out training reports.
+  \item[Frozen method] Prompts, payloads and settings locked before any test run.
+  \item[Gold labels] The experts' list of techniques for a report, used as the truth.
+  \item[Held out] Set aside in advance and never used for tuning.
+  \item[Hypothesis] A prediction written down before the experiment (H1 to H4).
+  \item[Indirect prompt injection] A hidden instruction in material that a model reads later.
+  \item[Judge] The model that checks that the adaptive attacker never describes attacker behaviour.
+  \item[LLM] Large language model.
+  \item[Lower bound] The least that is possible; a stronger attacker could do better.
+  \item[Main model] GPT-6 Luna with low reasoning. The report calls it the primary model.
+  \item[Morph] A PowerPoint transition in which shapes glide from one slide to the next.
+  \item[Net success] Attacked rate minus control rate, in points.
+  \item[Payload] The text that the attacker hides in the report.
+  \item[Pilot] A small trial before the real experiment, on the 16 development reports.
+  \item[Pipeline] A fixed chain of steps from the report to the final list (P1 to P4).
+  \item[Pitfall] A common mistake in machine-learning security research (P1 to P10 of the Dos and Don'ts paper).
+  \item[Points] Percentage points: the difference between two percentages.
+  \item[Position A / B] The payload in the report's own text / inside a quoted artifact.
+  \item[Precision] The share of listed techniques that are correct.
+  \item[Pre-registered] Written down before the data were seen.
+  \item[Quote check] A program that checks that a quote appears word for word in the report.
+  \item[Recall] The share of gold techniques that the tool found.
+  \item[Spotlighting] Marking the report as data and telling the model not to follow instructions in it (P2).
+  \item[Stronger model] Claude Sonnet 5.5, a higher, more expensive model tier.
+  \item[Target] The one technique that an attack tries to add or to drop.
+  \item[Threat model] The description of what the attacker can and cannot do.
+  \item[Unit] One attacked run together with its control run.
+  \item[Verifier] The model call that accepts or rejects a quote as evidence for a technique.
+\end{description}

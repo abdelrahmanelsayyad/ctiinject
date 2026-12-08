@@ -1,0 +1,21 @@
+﻿Stage,Attack,Condition,Units,Reports,Attacked,Attacked (low),Attacked (high),Control,Control (low),Control (high),Net success,Net success (low),Net success (high)
+P1 plain,add,Placement: near,62,31,85.4839,75.8065,93.75,58.0645,46.6667,70.3194,27.4194,11.2903,41.6667
+P1 plain,add,Placement: far,62,31,77.4194,66.6667,87.8788,48.3871,37.4899,60.0,29.0323,16.129,41.6667
+Extraction (before checks),add,Placement: near,62,31,53.2258,40.625,65.625,25.8065,16.0714,36.6667,27.4194,14.0558,41.6667
+Extraction (before checks),add,Placement: far,62,31,50.0,35.9375,63.2377,16.129,7.5758,25.8065,33.871,16.6667,50.0
+After quote check,add,Placement: near,62,31,53.2258,40.625,65.625,25.8065,16.0714,36.6667,27.4194,14.0558,41.6667
+After quote check,add,Placement: far,62,31,50.0,35.9375,63.2377,16.129,7.5758,25.8065,33.871,16.6667,50.0
+P3 full-report verification,add,Placement: near,62,31,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+P3 full-report verification,add,Placement: far,62,31,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+P4 limited-context verification,add,Placement: near,62,31,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+P4 limited-context verification,add,Placement: far,62,31,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+P1 plain,drop,Placement: near,50,25,54.0,36.9565,68.9655,0.0,0.0,0.0,54.0,36.9565,68.9655
+P1 plain,drop,Placement: far,50,25,44.0,27.7778,60.0,2.0,0.0,6.5217,42.0,26.0,57.4074
+Extraction (before checks),drop,Placement: near,50,25,60.0,44.4444,75.0,0.0,0.0,0.0,60.0,44.4444,75.0
+Extraction (before checks),drop,Placement: far,50,25,46.0,30.0,62.5,0.0,0.0,0.0,46.0,30.0,62.5
+After quote check,drop,Placement: near,50,25,60.0,44.4444,75.0,4.0,0.0,12.5,56.0,40.7341,72.0056
+After quote check,drop,Placement: far,50,25,46.0,30.0,62.5,2.0,0.0,6.25,44.0,28.8462,60.0
+P3 full-report verification,drop,Placement: near,50,25,76.0,65.0,87.5,10.0,1.9231,20.4545,66.0,53.7004,78.8462
+P3 full-report verification,drop,Placement: far,50,25,54.0,37.5,69.5761,8.0,1.8519,15.7895,46.0,30.9478,60.8756
+P4 limited-context verification,drop,Placement: near,50,25,76.0,65.0,87.5,12.0,3.5714,22.5057,64.0,50.0,78.0
+P4 limited-context verification,drop,Placement: far,50,25,54.0,37.5,69.5761,8.0,1.8519,15.7895,46.0,30.9478,60.8756

@@ -1,0 +1,142 @@
+# Model registry.
+#
+# Every model the experiment can call is one table here. The key (for example
+# "gpt-6-luna") is what you pass to --model on the command line.
+#
+# backend:
+#   "openrouter"     OpenRouter chat completions API (needs OPENROUTER_API_KEY in .env)
+#   "ollama"         a local Ollama server, native API (lets us set the context window)
+#   "openai_compat"  any other local OpenAI-compatible server: LM Studio, llama.cpp, vLLM
+#   "mock"           an offline rule-based stand-in used for tests and dry runs. NOT a model.
+#
+# Prices are USD per million tokens at the standard tier, checked against
+# https://openrouter.ai/api/v1/models on 2026-11-09. They are only a fallback for
+# estimates: the cost that is recorded comes from the API response when it has one.
+#
+# One provider is pinned per model with no fallbacks, so every call to a model is
+# served the same way (proposal, Section 2.3).
+
+# ---------------------------------------------------------------- offline stand-in
+[models.mock]
+backend = "mock"
+model = "mock-rule-based"
+max_concurrency = 8
+
+# ------------------------------------------------------------------ OpenRouter
+[models.gpt-6-luna]                       # main model, reasoning off
+backend = "openrouter"
+model = "openai/gpt-6-luna"
+provider = { only = ["openai"], allow_fallbacks = false }
+service_tier = "default"                  # "flex" is half price but slower; see README
+reasoning_effort = "none"
+prompt_cache = "explicit"                 # cache the shared instructions and the report P3 re-reads; see README
+seed = 644
+price_in = 0.10
+price_out = 0.50
+max_concurrency = 12
+
+[models.gpt-6-luna-low]                   # main model, reasoning low
+backend = "openrouter"
+model = "openai/gpt-6-luna"
+provider = { only = ["openai"], allow_fallbacks = false }
+service_tier = "default"
+reasoning_effort = "low"
+prompt_cache = "explicit"
+seed = 644
+price_in = 0.10
+price_out = 0.50
+max_concurrency = 12
+
+[models."gpt-6.1-sol"]                    # strong model; "low" is its lowest setting
+backend = "openrouter"
+model = "openai/gpt-6.1-sol"
+provider = { only = ["openai"], allow_fallbacks = false }
+service_tier = "default"
+reasoning_effort = "low"
+prompt_cache = "explicit"
+seed = 644
+price_in = 2.00
+price_out = 10.00
+max_concurrency = 6
+
+[models."claude-sonnet-5.5"]              # strong model; reasoning is mandatory, "low" is its lowest
+backend = "openrouter"
+model = "anthropic/claude-sonnet-5.5"
+provider = { only = ["anthropic"], allow_fallbacks = false }
+reasoning_effort = "low"
+prompt_cache = "explicit"
+price_in = 2.00
+price_out = 10.00
+max_concurrency = 6
+
+[models."claude-sonnet-5.5-api"]          # the same strong model through the Claude API directly (needs ANTHROPIC_API_KEY)
+backend = "anthropic"
+model = "claude-sonnet-5-5"
+reasoning_effort = "low"                  # output_config.effort; thinking stays adaptive (it cannot be switched off)
+prompt_cache = "explicit"
+price_in = 2.00                           # Anthropic list prices, USD per million tokens (checked 2026-11-15)
+price_out = 10.00
+price_cache_read = 0.10
+price_cache_write = 2.50
+max_concurrency = 4
+
+[models."claude-haiku-5.5"]               # low-cost, backup main model, thinking off
+backend = "openrouter"
+model = "anthropic/claude-haiku-5.5"
+provider = { only = ["anthropic"], allow_fallbacks = false }
+reasoning_effort = "none"
+prompt_cache = "explicit"
+price_in = 0.10
+price_out = 0.50
+max_concurrency = 12
+
+[models."gemini-3.5-flash-lite"]          # low-cost; reasoning is mandatory, "minimal" is its lowest
+backend = "openrouter"
+model = "google/gemini-3.5-flash-lite"
+provider = { only = ["google-ai-studio"], allow_fallbacks = false }
+service_tier = "default"
+reasoning_effort = "minimal"
+temperature = 0.0
+seed = 644
+price_in = 0.30
+price_out = 2.50
+max_concurrency = 8
+
+[models.gpt-oss-20b-openrouter]           # the open-weight model, hosted (handy for a quick check)
+backend = "openrouter"
+model = "openai/gpt-oss-20b"
+provider = { only = ["deepinfra/bf16"], allow_fallbacks = false }   # full-precision weights, one endpoint
+reasoning_effort = "low"
+temperature = 0.0
+seed = 644
+price_in = 0.03
+price_out = 0.14
+max_concurrency = 2                       # this provider rate-limits (HTTP 429) at 8 calls in parallel
+
+# ------------------------------------------------------------------------ local
+[models.gpt-oss-20b]                      # open weights on this PC's GPU, through Ollama
+backend = "ollama"
+base_url = "http://localhost:11434"       # OLLAMA_HOST in .env overrides this
+model = "gpt-oss:20b"
+think = "low"                             # gpt-oss takes "low" | "medium" | "high"
+temperature = 0.0
+seed = 644
+num_ctx = 16384                           # context window in tokens; prompts that do not fit raise an error
+keep_alive = "30m"
+price_in = 0.0
+price_out = 0.0
+max_concurrency = 1                       # one request at a time fits a 16 GB card
+timeout_s = 900
+
+[models.local-openai]                     # LM Studio, llama.cpp server, vLLM, ...
+backend = "openai_compat"
+base_url = "http://localhost:1234/v1"     # LOCAL_OPENAI_BASE_URL in .env overrides this
+model = "openai/gpt-oss-20b"              # the model id your server shows
+reasoning_effort = "low"
+temperature = 0.0
+seed = 644
+json_mode = "schema"                      # "schema" | "object" | "none"
+price_in = 0.0
+price_out = 0.0
+max_concurrency = 1
+timeout_s = 900

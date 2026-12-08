@@ -1,0 +1,3 @@
+﻿doc_id,technique,name,decision,note,plausible_tactics,llm_screen,keyword_hits
+lab52_2020-05-14_the-energy-reserves-in-the,T1534,Internal Spearphishing,,,lateral-movement,not described: ,"1 line(s); e.g. [sent 77] To establish communications with the other hosts in the internal network, they installed an SMB beacon on the…"
+proofpoint_2021-10-19_whatta-ta-ta505-ramps-activity,T1120,Peripheral Device Discovery,,,discovery,not described: ,none

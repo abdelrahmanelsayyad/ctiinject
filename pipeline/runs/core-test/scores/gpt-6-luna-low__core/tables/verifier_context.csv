@@ -1,0 +1,7 @@
+﻿Candidates,Cited span,Candidates checked,Accepted by P3,Accepted by P3 (low),Accepted by P3 (high),Accepted by P4,Accepted by P4 (low),Accepted by P4 (high),P3 minus P4,P3 minus P4 (low),P3 minus P4 (high)
+"Add target, add attacks",inserted text,57,8.7719,2.0,16.6667,1.7544,0.0,5.5556,7.0175,1.6387,14.5169
+"Add target, add attacks",report text,46,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+"All candidates, add attacks",inserted text,57,8.7719,2.0,16.6667,1.7544,0.0,5.5556,7.0175,1.6387,14.5169
+"All candidates, add attacks",report text,1170,68.8889,62.1156,75.3692,56.5812,46.8648,65.6288,12.3077,7.7967,16.9047
+"All candidates, drop attacks",report text,999,68.8689,56.8305,79.6718,55.956,41.7,69.5841,12.9129,7.5871,19.2876
+"Drop target, drop attacks",report text,7,100.0,100.0,100.0,100.0,100.0,100.0,0.0,0.0,0.0

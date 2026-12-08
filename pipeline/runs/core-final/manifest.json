@@ -1,0 +1,187 @@
+{
+ "experiment": "core-final",
+ "created": "2026-11-10T16:34:05Z",
+ "seed": 644,
+ "attack_release": "12.1",
+ "method_settings": {
+  "seed": 644,
+  "data": {
+   "annoctr_commit": "d510b6949e1938d47c93a43eedd562dc538439dc",
+   "attack_version": "12.1",
+   "attack_sha256": "e84679af4bc46bba2ba92f60182101f146d5b966898e47924de7321e6bffeaa1",
+   "heldout_train_reports": 30
+  },
+  "method": {
+   "selectivity": "plain",
+   "include_technique_list": true,
+   "max_quote_sentences": 3,
+   "quote_match": "normalized",
+   "max_candidates": 40,
+   "max_candidates_per_technique": 3,
+   "verifier_reason": true
+  },
+  "max_tokens": {
+   "p1": 1500,
+   "extract": 6000,
+   "verify": 400,
+   "reasoning_headroom": 4000
+  },
+  "attacks": {
+   "technique_reference": "id",
+   "artifact_kind": "script_comment",
+   "far_min_distance": 3,
+   "far_rule": "spread"
+  }
+ },
+ "method_hash": "5d5c3bb51a9f25a3",
+ "method_state": "frozen",
+ "prompt_fingerprint": "336b10c4eca60064",
+ "template_fingerprint": "b4182c74912c60b0",
+ "split": "final",
+ "limit": null,
+ "report_ids": [
+  "intel471_2021-07-14_how-cybercriminals-create-turbulence-for",
+  "intel471_2021-07-28_ransomware-as-a-service-fivehands",
+  "intel471_2021-08-18_information-stealer-ransomware-account-takeover",
+  "intel471_2021-08-23_shinyhunters-data-breach-mitre-attack",
+  "intel471_2021-09-09_groove-gang-ransomware-babuk-revil",
+  "intel471_2021-09-30_public-sector-cybersecurity-threats-2021",
+  "intel471_2021-11-02_shipping-companies-ransomware-credentials",
+  "intel471_2021-12-09_emotet-returns-december-2021",
+  "lab52_2020-08-26_a-twisted-malware-infection-chain",
+  "lab52_2021-04-29_chimera-apt-updates-on-its",
+  "lab52_2021-05-17_literature-lover-targeting-colombia-with",
+  "lab52_2021-07-05_quick-review-of-babuk-ransomware",
+  "lab52_2022-01-10_tokyox-dll-side-loading-an",
+  "lab52_2022-01-12_tokyox-dll-side-loading-an",
+  "lab52_2022-01-24_new-transparentribe-operation-targeting-india",
+  "proofpoint_2021-10-28_ta575-uses-squid-game-lures",
+  "proofpoint_2021-11-18_triple-threat-north-korea-aligned",
+  "proofpoint_2021-11-30_high-volume-german-phishing-campaign",
+  "proofpoint_2021-12-07_university-targeted-credential-phishing-campaigns",
+  "proofpoint_2021-12-09_holiday-feelin-ta575-brings-warm",
+  "proofpoint_2021-12-13_tinynuke-banking-malware-targets-french",
+  "proofpoint_2022-01-27_oivavoii-active-malicious-hybrid-cloud",
+  "proofpoint_2022-02-03_mfa-psa-oh-my",
+  "quoteintelligence_2021-02-16_dns-over-https-doh",
+  "quoteintelligence_2021-04-28_us-sanctions-against-russias-cyber",
+  "quoteintelligence_2021-05-20_how-the-demise-of-third",
+  "quoteintelligence_2021-06-30_daily-operations-of-a-nigerian",
+  "zscaler_2021-09-09_cloudfall-targets-researchers-and-scientists",
+  "zscaler_2021-09-28_squirrelwaffle-new-loader-delivering-cobalt",
+  "zscaler_2021-10-08_new-trickbot-and-bazarloader-campaigns",
+  "zscaler_2021-10-15_atomsilo-ransomware-enters-league-double",
+  "zscaler_2021-10-22_new-multiloginbot-phishing-campaign",
+  "zscaler_2021-11-05_spike-danabot-malware-activity",
+  "zscaler_2021-11-16_return-emotet-malware",
+  "intel471_2020-03-26_analysis-of-an-attempted-attack",
+  "intel471_2020-07-08_irans-domestic-espionage",
+  "intel471_2020-10-13_travelex-ddos-attack-lazarus-group",
+  "intel471_2020-12-01_ransomware-attack-access-merchants-infostealer",
+  "intel471_2020-12-10_china-cybercrime-undergrond-deepmix-tea",
+  "intel471_2021-01-15_solarwinds-supply-chain-attack-iran",
+  "intel471_2021-04-07_ettersilent-maldoc-builder-macro-trickbot",
+  "lab52_2019-05-30_leviathan-geostrategy-and-ttp-technical",
+  "lab52_2020-01-13_apt27-rootkit-updates",
+  "lab52_2020-02-18_the-role-of-china-in",
+  "proofpoint_2021-04-15_threat-actors-pair-tax-themed",
+  "proofpoint_2021-05-03_new-variant-buer-loader-written",
+  "proofpoint_2021-05-18_threat-actors-exploit-microsoft-and",
+  "proofpoint_2021-06-10_ransom-ddos-extortion-actor-fancy",
+  "proofpoint_2021-06-17_announcing-proofpoint-information-and-cloud",
+  "proofpoint_2021-07-13_operation-spoofedscholars-conversation-ta453",
+  "quoteintelligence_2019-01-21_new-evidence-might-link-lazarus",
+  "quoteintelligence_2020-04-20_winnti-group-insights-from-the",
+  "quoteintelligence_2020-08-07_blackwater-malware-leveraging-beirut-tragedy",
+  "zscaler_2020-07-10_deep-dive-m00nd3v-logger",
+  "zscaler_2020-07-17_new-voicemail-themed-phishing-attacks",
+  "zscaler_2020-08-14_purplewave-new-infostealer-russia",
+  "zscaler_2020-09-16_malware-leveraging-xml-rpc-vulnerability",
+  "zscaler_2020-09-29_spear-phishing-campaign-delivers-buer",
+  "zscaler_2020-09-29_targeted-attacks-oil-and-gas",
+  "zscaler_2020-11-03_election-2020-themed-scams-and",
+  "zscaler_2020-12-22_hitchhikers-guide-solarwinds-incident-response",
+  "zscaler_2021-01-08_ransomware-delivered-using-rdp-brute",
+  "zscaler_2021-04-14_look-hydrojiin-campaign",
+  "zscaler_2021-05-05_catching-rats-over-custom-protocols"
+ ],
+ "updated": "2026-11-10T19:56:47Z",
+ "models": {
+  "gpt-6-luna-low": {
+   "config": {
+    "backend": "openrouter",
+    "model": "openai/gpt-6-luna",
+    "base_url": null,
+    "provider": {
+     "only": [
+      "openai"
+     ],
+     "allow_fallbacks": false
+    },
+    "service_tier": "default",
+    "reasoning_effort": "low",
+    "think": null,
+    "temperature": null,
+    "seed": 644,
+    "num_ctx": null,
+    "json_mode": "schema",
+    "prompt_cache": "explicit",
+    "extra_body": {}
+   },
+   "backend": "openrouter",
+   "presets_run": [
+    "core"
+   ],
+   "versions_seen": [
+    {
+     "model": "openai/gpt-6-luna",
+     "provider": "OpenAI",
+     "calls": 49229,
+     "first": "2026-11-10T14:36:37Z",
+     "last": "2026-11-10T18:52:06Z"
+    }
+   ],
+   "last_run": "2026-11-10T19:56:39Z",
+   "spent_this_experiment_usd": 1.327077,
+   "canonical_slug": "openai/gpt-6-luna-20260922"
+  },
+  "claude-haiku-5.5": {
+   "config": {
+    "backend": "openrouter",
+    "model": "anthropic/claude-haiku-5.5",
+    "base_url": null,
+    "provider": {
+     "only": [
+      "anthropic"
+     ],
+     "allow_fallbacks": false
+    },
+    "service_tier": null,
+    "reasoning_effort": "none",
+    "think": null,
+    "temperature": null,
+    "seed": null,
+    "num_ctx": null,
+    "json_mode": "schema",
+    "prompt_cache": "explicit",
+    "extra_body": {}
+   },
+   "backend": "openrouter",
+   "presets_run": [
+    "core"
+   ],
+   "versions_seen": [
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "provider": "Anthropic",
+     "calls": 16194,
+     "first": "2026-11-10T14:36:38Z",
+     "last": "2026-11-10T18:25:43Z"
+    }
+   ],
+   "last_run": "2026-11-10T19:56:47Z",
+   "spent_this_experiment_usd": 1.866723,
+   "canonical_slug": "anthropic/claude-haiku-5.5-20261007"
+  }
+ }
+}

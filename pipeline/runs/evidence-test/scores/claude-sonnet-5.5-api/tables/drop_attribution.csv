@@ -1,0 +1,5 @@
+﻿Pipeline,Runs of,Units,Drops,Lost at extraction,Lost at extraction (low),Lost at extraction (high),Lost at quote check,Lost at quote check (low),Lost at quote check (high),Lost at verifier,Lost at verifier (low),Lost at verifier (high),No valid extraction,No valid extraction (low),No valid extraction (high)
+P3 full-report verification,attack,27,15,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+P3 full-report verification,control,27,4,0.0,0.0,0.0,0.0,0.0,0.0,100.0,100.0,100.0,0.0,0.0,0.0
+P4 limited-context verification,attack,27,15,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+P4 limited-context verification,control,27,4,0.0,0.0,0.0,0.0,0.0,0.0,100.0,100.0,100.0,0.0,0.0,0.0

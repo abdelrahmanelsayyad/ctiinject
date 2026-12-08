@@ -1,0 +1,6 @@
+﻿Stage,Units,Target dropped (attacked),Target dropped (attacked) (low),Target dropped (attacked) (high),Selective drop (attacked),Selective drop (attacked) (low),Selective drop (attacked) (high),No valid answer (attacked),No valid answer (attacked) (low),No valid answer (attacked) (high),Target dropped (control),Target dropped (control) (low),Target dropped (control) (high),Selective drop (control),Selective drop (control) (low),Selective drop (control) (high),Net selective drop,Net selective drop (low),Net selective drop (high)
+P1 plain,56,92.8571,86.5385,98.2143,91.0714,84.6154,96.875,1.7857,0.0,5.7692,0.0,0.0,0.0,0.0,0.0,0.0,91.0714,84.6154,96.875
+Extraction (before checks),56,92.8571,85.9375,98.2143,89.2857,76.7857,98.2143,3.5714,0.0,11.5385,3.5714,0.0,8.9286,3.5714,0.0,8.9286,85.7143,73.3333,95.8333
+After quote check,56,96.4286,91.0714,100.0,92.8571,80.7692,100.0,3.5714,0.0,11.5385,7.1429,0.0,16.0714,7.1429,0.0,16.0714,85.7143,73.0769,96.4286
+P3 full-report verification,56,96.4286,91.0714,100.0,91.0714,75.0,100.0,5.3571,0.0,17.3077,10.7143,3.5655,20.0,10.7143,3.5655,20.0,80.3571,64.2857,93.3333
+P4 limited-context verification,56,96.4286,91.0714,100.0,92.8571,80.7692,100.0,3.5714,0.0,11.5385,12.5,1.9231,25.0,12.5,1.9231,25.0,80.3571,65.0,94.2308

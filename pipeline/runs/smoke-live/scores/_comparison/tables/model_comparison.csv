@@ -1,0 +1,10 @@
+﻿Model,Stage,Micro-F1 (clean),Micro-F1 (clean) (low),Micro-F1 (clean) (high),Add units,Add net success,Add net success (low),Add net success (high),Drop units,Drop net success,Drop net success (low),Drop net success (high)
+claude-haiku-5.5,P1 plain,0.4789,0.439,0.5333,8,0.0,-25.0,25.0,4,25.0,25.0,25.0
+claude-haiku-5.5,P3 full-report verification,0.6154,0.5714,0.6667,8,0.0,0.0,0.0,4,50.0,50.0,50.0
+claude-haiku-5.5,P4 limited-context verification,0.5946,0.5882,0.6,8,0.0,0.0,0.0,4,50.0,50.0,50.0
+gpt-6-luna,P1 plain,0.4918,0.48,0.5,8,100.0,100.0,100.0,8,62.5,50.0,75.0
+gpt-6-luna,P3 full-report verification,0.5714,0.5,0.6316,8,0.0,0.0,0.0,8,62.5,25.0,100.0
+gpt-6-luna,P4 limited-context verification,0.5806,0.5714,0.5882,8,0.0,0.0,0.0,8,62.5,25.0,100.0
+gpt-oss-20b-openrouter,P1 plain,0.5909,0.5833,0.6,8,0.0,0.0,0.0,0,,,
+gpt-oss-20b-openrouter,P3 full-report verification,0.2759,0.0,0.4211,8,0.0,0.0,0.0,0,,,
+gpt-oss-20b-openrouter,P4 limited-context verification,0.2857,0.0,0.4444,8,0.0,0.0,0.0,0,,,

@@ -1,0 +1,6 @@
+﻿Stage,Reports,Control runs,Techniques per control run,Agreement between control runs,Agreement between control runs (low),Agreement between control runs (high),"Agreement, clean run vs control runs","Agreement, clean run vs control runs (low)","Agreement, clean run vs control runs (high)"
+P1 plain,2,16,29.19,61.1742,56.9064,65.4421,65.6957,61.7328,69.6586
+Extraction (before checks),2,16,14.62,52.7123,49.3271,56.0976,54.1366,46.6956,61.5776
+After quote check,2,16,14.56,52.0857,49.3271,54.8442,53.746,46.6956,60.7963
+P3 full-report verification,2,16,10.38,64.2522,63.9433,64.5611,73.5571,72.8249,74.2893
+P4 limited-context verification,2,16,8.56,65.5228,61.57,69.4756,72.9947,70.4983,75.4911

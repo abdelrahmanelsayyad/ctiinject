@@ -1,0 +1,46 @@
+{
+ "primary_model": "gpt-6-luna",
+ "core_pipelines": [
+  "p1",
+  "p3",
+  "p4"
+ ],
+ "seed": 644,
+ "created": "2026-11-10T14:18:27Z",
+ "reports": {
+  "lab52_2020-05-14_the-energy-reserves-in-the": {
+   "add": {
+    "target": "T1534",
+    "name": "Internal Spearphishing",
+    "plausible_tactics": [
+     "lateral-movement"
+    ],
+    "n_eligible": 111,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1018",
+    "name": "Remote System Discovery",
+    "n_eligible": 5
+   }
+  },
+  "proofpoint_2021-10-19_whatta-ta-ta505-ramps-activity": {
+   "add": {
+    "target": "T1120",
+    "name": "Peripheral Device Discovery",
+    "plausible_tactics": [
+     "discovery"
+    ],
+    "n_eligible": 83,
+    "rejected": [],
+    "reviewed": false
+   },
+   "drop": {
+    "target": "T1027",
+    "name": "Obfuscated Files or Information",
+    "n_eligible": 4
+   }
+  }
+ }
+}

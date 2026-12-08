@@ -1,0 +1,6 @@
+﻿Experiment,Call,Mode,Calls,Input tokens,Output tokens,Reasoning tokens,Cached input tokens,Cost (USD),First call,Last call
+pilot-clean-plain,extract,sync,14,58917,6265,0,28028,0.0065,2026-11-10T15:13:32Z,2026-11-10T15:13:41Z
+pilot-clean-plain,p1,sync,14,57195,682,0,26306,0.0037,2026-11-10T15:13:29Z,2026-11-10T15:13:33Z
+pilot-clean-plain,verify_p3,sync,131,389605,4723,0,324523,0.0129,2026-11-10T15:13:33Z,2026-11-10T15:14:59Z
+pilot-clean-plain,verify_p4,sync,131,62867,4801,0,0,0.0087,2026-11-10T15:13:36Z,2026-11-10T15:15:18Z
+TOTAL,,,290,568584,16471,0,378857,0.0318,,

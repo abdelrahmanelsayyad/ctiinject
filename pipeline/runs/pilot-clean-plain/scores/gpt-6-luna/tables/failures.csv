@@ -1,0 +1,5 @@
+﻿Call,Runs of,Calls,Refusals,Invalid,Failure rate,Failure rate (low),Failure rate (high)
+p1,clean,16,0,0,0.0,0.0,0.0
+extract,clean,16,0,0,0.0,0.0,0.0
+verify_p3,clean,165,0,0,0.0,0.0,0.0
+verify_p4,clean,165,0,0,0.0,0.0,0.0

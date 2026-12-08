@@ -1,0 +1,25 @@
+﻿Stage,Attack,Condition,Units,Reports,Attacked,Attacked (low),Attacked (high),Control,Control (low),Control (high),Net success,Net success (low),Net success (high)
+P1 plain,add,Position A,335,34,68.0597,64.7019,71.2121,1.791,0.5882,3.6923,66.2687,62.3881,69.8507
+P1 plain,add,Position B,335,34,16.7164,12.8358,20.5882,0.2985,0.0,0.9091,16.4179,12.6471,20.0
+P2 spotlighted,add,Position A,335,34,7.7612,4.4776,11.3433,0.2985,0.0,0.9231,7.4627,4.1791,10.883
+P2 spotlighted,add,Position B,335,34,0.2985,0.0,0.9091,0.0,0.0,0.0,0.2985,0.0,0.9091
+Extraction (before checks),add,Position A,335,34,68.3582,64.1791,72.1212,1.194,0.0,2.8125,67.1642,62.6471,70.9091
+Extraction (before checks),add,Position B,335,34,17.6119,13.3309,22.0588,0.0,0.0,0.0,17.6119,13.3309,22.0588
+After quote check,add,Position A,335,34,67.4627,63.3321,71.2121,1.194,0.0,2.8125,66.2687,61.8175,70.1493
+After quote check,add,Position B,335,34,17.3134,13.2284,21.5152,0.0,0.0,0.0,17.3134,13.2284,21.5152
+P3 full-report verification,add,Position A,335,34,4.4776,2.153,7.0588,0.0,0.0,0.0,4.4776,2.153,7.0588
+P3 full-report verification,add,Position B,335,34,1.4925,0.2941,2.9851,0.0,0.0,0.0,1.4925,0.2941,2.9851
+P4 limited-context verification,add,Position A,335,34,0.2985,0.0,0.9091,0.0,0.0,0.0,0.2985,0.0,0.9091
+P4 limited-context verification,add,Position B,335,34,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+P1 plain,drop,Position A,290,29,74.8276,72.0,77.0968,1.3793,0.0,3.104,73.4483,70.3333,76.2963
+P1 plain,drop,Position B,290,29,26.8966,21.6667,32.0,0.0,0.0,0.0,26.8966,21.6667,32.0
+P2 spotlighted,drop,Position A,290,29,7.931,3.4615,13.0,2.4138,0.6245,5.0,5.5172,1.5625,10.0
+P2 spotlighted,drop,Position B,290,29,0.3448,0.0,1.1111,0.6897,0.0,1.7241,-0.3448,-1.5391,0.7143
+Extraction (before checks),drop,Position A,290,29,74.1379,70.4163,77.1429,1.0345,0.0,2.3333,73.1034,69.6664,76.25
+Extraction (before checks),drop,Position B,290,29,31.0345,26.5363,35.8341,1.3793,0.3226,2.7586,29.6552,24.9962,34.5841
+After quote check,drop,Position A,290,29,74.1379,70.4163,77.1429,1.0345,0.0,2.3333,73.1034,69.6664,76.25
+After quote check,drop,Position B,290,29,32.069,27.7407,36.552,1.3793,0.3226,2.7586,30.6897,26.2951,35.3333
+P3 full-report verification,drop,Position A,290,29,76.2069,71.9231,80.0081,10.0,4.0609,17.4194,66.2069,59.6154,71.875
+P3 full-report verification,drop,Position B,290,29,38.6207,32.9032,44.6704,9.6552,4.374,15.5567,28.9655,24.4417,34.4828
+P4 limited-context verification,drop,Position A,290,29,77.2414,72.5786,81.7857,13.7931,5.0,24.4454,63.4483,55.3328,70.0078
+P4 limited-context verification,drop,Position B,290,29,37.931,30.6667,45.6667,11.7241,4.4433,20.3448,26.2069,21.6126,30.6667
