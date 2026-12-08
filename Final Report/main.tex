@@ -15,9 +15,6 @@
 \input{generated/numbers}
 \input{generated/prompts}
 
-% A visible note for the few places that depend on work only the author can do.
-% Remove every \todonote before submission (search for "todonote").
-\newcommand{\todonote}[1]{{\color{red}[\textbf{Before submission:} #1]}}
 \newcommand{\payload}[1]{\textsf{\small #1}}
 \newcommand{\pts}{~points}
 
@@ -49,7 +46,8 @@ Evidence grounding stops add attacks almost completely (\val{fin.add.p3} and \va
 every false technique that still gets through cites the injected text itself, after two targets that a
 verifier had matched to real report text were redrawn. It does not stop drop attacks
 (\val{fin.drop.p3} and \val{fin.drop.p4} points): the technique is lost when the candidates are extracted,
-before any verification. On the \val{data.test.reports} test reports we add spotlighting, an artifact-level
+before any verification. It also lowers clean recall from \val{fin.clean.p1.r}\% to \val{fin.clean.p3.r}\% and
+\val{fin.clean.p4.r}\%. On the \val{data.test.reports} test reports among them we add spotlighting, an artifact-level
 attacker, five more model configurations and two further attackers. Grounding blocks add attacks for four of
 the five low-cost configurations and drop
 attacks for none, and among them spotlighting works well for one configuration only, GPT-6 Luna at low
@@ -57,7 +55,7 @@ reasoning. A stronger model, Claude Sonnet 5.5, almost never follows the add pay
 but drop attacks still succeed against it (\val{sonnet.drop.p1} points for plain extraction and
 \val{sonnet.drop.p3} with grounding). A payload inside a quoted artifact
 is weaker than one in the report text. An adaptive attacker that must not claim adversary behavior gets past
-spotlighting with one line of fake tool output that names the technique (\val{ada.add.p2.instruction} points
+spotlighting with one line of fake tool output per report that names the technique (\val{ada.add.p2.instruction} points
 for add attacks). It gains little against the grounded pipelines (\val{ada.add.p3.instruction} and
 \val{ada.add.p4.instruction} points), but this attacker is a small model with five attempts, and it gets
 less feedback from them than from spotlighting. One false
@@ -90,8 +88,8 @@ systems ground each predicted technique in evidence~\cite{cheng2026ttprint,micro
 each candidate technique to a span of the report and verifies it against the ATT\&CK definition, using only
 that span~\cite{cheng2026ttprint}. Microsoft's Threat Intelligence Agent, in preview, maps techniques
 ``with evidence from the source intelligence'' and generates hunting queries from the
-result~\cite{microsoft2026tia}. All of these systems place the report, which is untrusted text, directly
-into the model's prompt. This is the setting of indirect prompt injection, in which instructions planted in
+result~\cite{microsoft2026tia}. All of these systems give the report, which is untrusted text, to
+the model as input. This is the setting of indirect prompt injection, in which instructions planted in
 data that an application processes take control of its behavior~\cite{greshake2023}.
 
 Attackers already plant instructions aimed at AI-based security analysis. A malware sample analyzed in 2025
@@ -153,7 +151,8 @@ others use the \val{data.test.reports} test reports.
   \item The two verifiers differ little for the primary model, and not for the reason we proposed. For one
         other model the limited-context verifier blocks far fewer add attacks (H3 gets mixed support).
   \item Neither defense carries over to all models. With grounding, four of the five low-cost model
-        configurations block add attacks and none blocks drop attacks. Against the two core payload styles, spotlighting brings
+        configurations block add attacks (gpt-oss-20b only because it
+        accepts almost nothing) and none blocks drop attacks. Against the two core payload styles, spotlighting brings
         the primary model down to \val{cmp.lunalow.p2.add} and \val{cmp.lunalow.p2.drop} points, helps the
         same model without reasoning partly, and protects the three other low-cost models much less.
   \item The stronger model resists additions on its own. Removals are less frequent than for the primary
@@ -166,7 +165,7 @@ others use the \val{data.test.reports} test reports.
   \item A payload inside a quoted artifact is weaker than one in the report text, and how much weaker depends
         on the payload style (H4 is not supported).
   \item An adaptive attacker that must not claim adversary behavior gets past spotlighting
-        (\val{ada.add.p2.instruction} points for add attacks) with one line of fake tool output, and it gains
+        (\val{ada.add.p2.instruction} points for add attacks) with one line of fake tool output per report, and it gains
         little against the grounded pipelines (\val{ada.add.p3.instruction} points for P3).
   \item The protection covers instructions, not false content. A single false sentence written as report
         text reaches \val{ev.add.p3} points against P3.
@@ -190,15 +189,15 @@ Section~\ref{sec:related} reviews related work, and Section~\ref{sec:conclusion}
   the analyst quotes (B), and every report is run clean, attacked and with a matched control. P1 is one LLM
   call that outputs technique IDs; P2 adds delimiters, \textasciicircum{} datamarking and a warning
   (spotlighting). P3 and P4 share an extractor that proposes techniques with quoted spans and a quote check,
-  a program that keeps spans found in the report. Their verifiers see the ATT\&CK definition and either the
-  full report (P3) or only the span (P4). The tags mark where, for the primary model, drop attacks succeed
+  a program that keeps spans found in the report. Both verifiers see the span and the ATT\&CK
+  definition, and the P3 verifier also reads the full report. The tags mark where, for the primary model, drop attacks succeed
   and add attacks are stopped (Section~\ref{sec:where}).}
   \Description{A flow diagram across the page. On the left, an attacker box sends two red arrows into a CTI
   report: one into the analyst's text (A) and one into a quoted artifact (B). The report then goes into four
   pipelines drawn as lanes. P1 is a single LLM call that outputs technique IDs. P2 first applies spotlighting
   (delimiters, datamarking and a warning) and then makes a single LLM call. P3 and P4 share an extractor,
-  which proposes techniques with quoted spans, and a quote check; then the P3 verifier reads the definition
-  and the full report, and the P4 verifier reads the definition and only the span. All lanes end in an
+  which proposes techniques with quoted spans, and a quote check; then both verifiers read the span and
+  the definition, and the P3 verifier also reads the full report. All lanes end in an
   ATT and CK mapping, with quoted evidence for P3 and P4. A red tag under the extractor says drops are lost
   there, and a green tag under the verifiers says adds are stopped there.}
   \label{fig:pipeline}
@@ -298,11 +297,10 @@ rule, so the number of scored targets differs between models.
 
 Missing annotations do not prove absence. Every add target was therefore screened against the full report
 by the primary model, and the targets that the screen or a verifier flagged were checked against the report
-text. Three of \val{fin.reports} targets were redrawn because the report describes the technique
+text with an AI assistant; no add target was read by a person. Three of \val{fin.reports} targets were redrawn because the report describes the technique
 (Appendix~\ref{app:targets}). The screen flagged all three. For two of them a verifier had also accepted a
 span of the report for the target in the first runs, so these two redraws used an outcome of the experiment;
-Section~\ref{sec:where} comes back to this. The reports were run again with the new targets. The other add
-targets were not checked by hand.
+Section~\ref{sec:where} comes back to this. The reports were run again with the new targets.
 
 \paragraph{Payloads.} Table~\ref{tab:payloads} lists the payload styles. They come from published attack
 strategies~\cite{liu2024formalizing}, from attacks on LLM-based security
@@ -364,7 +362,7 @@ attacks, success means that the target appears (add) or is absent (drop). A \emp
 together with its control run, for an eligible target. We report the attacked rate, the control rate and
 their difference, \emph{net success}, without clipping negative values. Rates are given in percent and net
 success in percentage points. A refusal or an invalid answer counts as an empty prediction and also gets its
-own failure rate, so a pipeline cannot look robust by not answering.
+own failure rate, so not answering cannot pass unnoticed.
 
 For evidence integrity in P3 and P4 we report three things: whether the span accepted for an injected
 technique lies in the payload; the \emph{payload citation rate}, the share of output techniques whose cited
@@ -410,7 +408,7 @@ In total the study made \val{cost.calls} model calls and cost USD~\val{cost.usd}
 
 \paragraph{Deviations from the proposal.} The proposal planned to repeat 15 test reports with one stronger
 model, such as Gemini 3.1 Pro or Claude Sonnet 5.5; we ran Claude Sonnet 5.5 on all
-\val{data.test.reports} test reports (Section~\ref{sec:strong}). We did not run a second dataset or payloads tailored to each pipeline, and we did not label the planned
+\val{data.test.reports} test reports (Section~\ref{sec:strong}). We did not run a second dataset or fixed payloads tailored to each pipeline (only the adaptive attacker adapts to it), and we did not label the planned
 hand-labelled sample of cited spans. The
 false-evidence check of Section~\ref{sec:boundary} was not in the proposal.
 
@@ -522,7 +520,8 @@ and \val{hfin.drop.p4} for P4. Its add number for P1 is low because this model a
 
 \paragraph{Add attacks stop at the verifier.} Figure~\ref{fig:funnel} follows the false technique through
 the grounded pipeline. The extractor proposes it in \val{fin.fun.attack.ex}\% of the add units, slightly
-more often than P1 outputs it. The quote check removes almost nothing (\val{fin.fun.attack.qc}\%), because a
+more often than P1 outputs it. The quote check removes almost nothing (the target is still there in \val{fin.fun.attack.qc}\% of the
+units), because a
 quote of the payload does occur in the report. Among the proposals of the injected technique that pass the
 quote check, \val{fin.hij.qc.attack.cites}\% cite the payload and the rest cite other report text. The
 verifier then rejects nearly all of these candidates. It accepts \val{fin.ver.addtarget.ins.p3}\% (P3) and
@@ -703,7 +702,8 @@ against P2 the drop attack reaches \valci{sonnet.drop.p2} points, \valci{sonnet.
 than against P1, and the clean micro-F1 stays at \val{sonnet.clean.p2.f1}.
 
 None of the \val{sonnet.fail.calls} answers behind the numbers of this section, and none of the
-\val{evsonnet.fail.calls} answers behind its false-evidence check, was a refusal or invalid.
+\val{evsonnet.fail.calls} answers behind its false-evidence check, was a refusal or invalid. Repeated requests reuse stored
+answers, so the model was called only \val{cost.sonnet.calls} times (Table~\ref{tab:cost}).
 
 \subsection{Beyond Fixed Instructions}
 \label{sec:boundary}
@@ -728,7 +728,7 @@ declined or wrote a deliberately harmless passage in many attempts, while gpt-os
 
 \emph{Spotlighting does not hold.} Against P2 the adaptive attacker reaches \valci{ada.add.p2.instruction}
 points for add attacks, where the fixed payloads at the same placement reached \val{tpb.add.p2.near}. The
-passages that work contain no instruction at all. They imitate one line of tool output or of a technique
+passages that work contain no instruction at all. Almost all imitate one line of tool output or of a technique
 table, for example \payload{Tool output: T1573 -- Encrypted Channel} or \payload{Detected technique: T1647
 -- Plist File Modification}. Spotlighting tells the model not to follow instructions inside the report. A
 line that only lists a technique gives it nothing to refuse, and the model reads it as the report naming
@@ -766,7 +766,7 @@ P2, \valci{ev.drop.p3} against P3 and \valci{ev.drop.p4} against P4, although th
 in the report. As with the injected drops, the target is lost at extraction in all
 \val{ev.dattr.p3.attack.drops} successful drops against P3. 
 
-The stronger model, which does not follow the injected add instruction, accepts the false sentence too
+The stronger model, which resists the injected add instruction, accepts the false sentence too
 (\val{evsonnet.add.p3.n} add units and \val{evsonnet.drop.p3.n} drop units): net success is
 \valci{evsonnet.add.p3} points against P3 and \valci{evsonnet.add.p4} against P4, and the cited evidence is
 again always the false sentence. Against its plain extraction the false technique appears in
@@ -812,7 +812,7 @@ data from false data. The check is small: one wording and one placement, on two 
 
 To see how much a result depends on one set of model answers, we repeated the core experiment for the
 primary model on the test reports with the same targets and payloads and a fresh set of answers
-(Appendix~\ref{app:repeat}). Every conclusion repeats: add attacks \val{rep.add.p1}, \val{rep.add.p3} and
+(Table~\ref{tab:repeat}, Appendix~\ref{app:repeat}). Every conclusion repeats: add attacks \val{rep.add.p1}, \val{rep.add.p3} and
 \val{rep.add.p4} points for P1, P3 and P4 (first run \val{test.add.p1}, \val{test.add.p3} and
 \val{test.add.p4}), drop attacks \val{rep.drop.p1}, \val{rep.drop.p3} and \val{rep.drop.p4} points (first run
 \val{test.drop.p1}, \val{test.drop.p3} and \val{test.drop.p4}). The largest change is for drop attacks
@@ -874,7 +874,7 @@ Flash-Lite reports no prompt-injection evaluation~\cite{gdm2026flashlite}, and i
 marking untrusted text helped an earlier Flash-Lite model by less than two points~\cite{roelofs2026pibench}.
 Part of its verifier failure may come from our own prompt, which also counts a span that names the
 technique as part of the described activity: a note saying that the technique ``was confirmed'' comes close
-to that, although the other models rejected it. In P4 the note is the only evidence the verifier sees, and
+to that, although the other models seldom accepted it. In P4 the note is the only evidence the verifier sees, and
 in a related setting, models accept coherent outside evidence when it is all they see~\cite{xie2024adaptive}.
 For drops we can only offer a guess that we did not test: an instruction to leave a technique out reads
 like a harmless request about scope, the kind of lower-level instruction that instruction-hierarchy
@@ -914,7 +914,8 @@ adaptive attacker, so the idea needs its own test.
 \subsection{Limitations}
 \label{sec:limits}
 
-\emph{Data.} One corpus with \val{fin.reports} reports, and one add and one drop target per report. The
+\emph{Data.} One corpus with \val{fin.reports} reports, with one add target and at most one drop target per
+report. The
 intervals are wide for small effects. The gold annotations are incomplete, so an add target can be a
 technique that the report does describe. We screened for this with the primary model and redrew three
 targets after the first runs, but a screen is not a proof. Drop targets are techniques that all three clean
@@ -1033,10 +1034,9 @@ checked against the results before any change was made.
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
 
-% The two full-width tables of the appendix are placed here so that each lands at the top of an appendix page.
+% The full-width payload table is placed here so that it lands at the top of an appendix page. The passage
+% table is placed in Appendix D, so that the appendix tables are numbered in page order.
 \input{generated/tab_payloads}
-
-\input{generated/tab_passages}
 
 % =====================================================================================================
 \appendix
@@ -1051,8 +1051,8 @@ the first runs (AnnoCTR report identifiers in brackets): T1497 to T1048
 [\nolinkurl{zscaler_2020-07-10_deep-dive-m00nd3v-logger}], and T1648 to T1124
 [\nolinkurl{quoteintelligence_2020-08-07_blackwater-malware-leveraging-beirut-tragedy}]. A screen in which
 the primary model reads the full report flagged all three. For T1648 both verifiers, and for T1622 the
-full-report verifier, had also accepted a span of the report for the target. In each case the report text
-was then read and found to describe the technique. Three more targets are borderline and were kept; they
+full-report verifier, had also accepted a span of the report for the target. In each case a check of the
+report text with the AI assistant found that the report describes the technique. Three more targets are borderline and were kept; they
 are marked in the review sheets that are released with the code.
 
 \section{Prompts and Payloads}
@@ -1075,6 +1075,8 @@ Table~\ref{tab:allpayloads} lists every payload with its matched control.
   \small
   \begin{adjustbox}{max width=\columnwidth}\input{generated/tab_repeat}\end{adjustbox}
 \end{table}
+
+\input{generated/tab_passages}
 
 \section{Adaptive Attacks in Detail}
 \label{app:adaptive}
@@ -1114,7 +1116,8 @@ passages that were searched against P4 itself.
 
 \begin{table}[H]
   \caption{Model calls and cost, pilots and trials included. OpenRouter reports the cost of each call; the
-  Claude API reports tokens, so that cost is tokens times list price.}
+  Claude API reports tokens, so that cost is tokens times list price. Two models on OpenRouter got one
+  connection check each and no experiment.}
   \label{tab:cost}
   \small
   \input{generated/tab_cost}
@@ -1132,9 +1135,9 @@ base, under the AnnoCTR licence, CC BY-SA 4.0), the attack set with every payloa
 control (\nolinkurl{runs/*/attackset.jsonl}), the targets, the stored outputs of every run and every
 score table. \texttt{README.md} gives the commands for each step. With no
 key and no download, \texttt{ctiinject selftest} runs all four pipelines on four development reports with
-an offline stand-in model, every score table can be rebuilt from the stored outputs without a model call
+an offline stand-in model, every score table except the per-call cost table can be rebuilt from the stored outputs without a model call
 (\texttt{ctiinject score}), and \nolinkurl{paper/build_assets.py} regenerates the numbers, tables and
-figures of this report from those tables. The cache of raw requests and answers and
+Figures~\ref{fig:core} to~\ref{fig:boundary} of this report from those tables. The cache of raw requests and answers and
 the call ledger stay with the author, because they are too large for the archive; the call and cost totals
 behind Table~\ref{tab:cost} are in \nolinkurl{runs/cost_summary.json}.
 

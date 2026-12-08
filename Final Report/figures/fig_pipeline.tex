@@ -85,9 +85,9 @@
   \node[prog, minimum width=2.1cm, minimum height=1.7cm] (qc) at (10.90,0.525)
        {\textbf{Quote check}\\[2pt]{\tiny\color{fpInk2}program: span is in}\\{\tiny\color{fpInk2}the report, short}};
   \node[llm, minimum width=2.6cm, minimum height=0.78cm] (v3) at (13.65,1.05)
-       {\textbf{P3 verifier}\\[1pt]{\tiny\color{fpInk2}definition + full report}};
+       {\textbf{P3 verifier}\\[1pt]{\tiny\color{fpInk2}span + definition + report}};
   \node[llm, minimum width=2.6cm, minimum height=0.78cm] (v4) at (13.65,0.0)
-       {\textbf{P4 verifier}\\[1pt]{\tiny\color{fpInk2}definition + span only}};
+       {\textbf{P4 verifier}\\[1pt]{\tiny\color{fpInk2}span + definition only}};
   \draw[flow] (ex.east) -- (qc.west);
   \draw[flow] (qc.east |- v3) -- (v3.west);
   \draw[flow] (qc.east |- v4) -- (v4.west);
@@ -95,7 +95,7 @@
   % ---- where the attacks end (primary model, Section 3.3)
   \node[pill=fpAtk] (dl) at (8.30,-0.80) {drops lost here};
   \draw[fpAtk, line width=0.5pt, densely dotted] (dl.north) -- (ex.south);
-  \node[pill=fpOut] (as) at (13.65,-0.80) {adds stopped here};
+  \node[pill=fpOut] (as) at (13.65,-0.80) {adds stopped at both verifiers};
   \draw[fpOut, line width=0.5pt, densely dotted] (as.north) -- (v4.south);
 
   % ---- every pipeline ends in an ATT&CK mapping; P3 and P4 also give the quoted evidence
