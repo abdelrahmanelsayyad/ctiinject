@@ -384,10 +384,8 @@ development reports we replaced it with the newer GPT-6 Luna and compared three 
 and without reasoning, and Claude Haiku 5.5. The primary model was chosen by a rule that was written down
 before the pilot ran: the highest mean clean micro-F1 of P1, P3 and P4, with attack success playing no role.
 GPT-6 Luna with low reasoning won. The pilot also compared two wordings of the inclusion rule. They were tied
-within the margin that was set in advance. The rule for a tie, also set in advance, prefers the cheaper
-wording. The measured cost was distorted by the order of the two runs, and on the calls that differ between
-the wordings the plain wording was slightly cheaper, so we kept it. The pilot record in the released code
-gives the numbers and this tie-break in full. After a last check that every condition runs, the method (prompts,
+within a margin set in advance, so a tie rule, also set in advance, kept the cheaper plain wording; the
+pilot record in the released code gives the numbers and how the cost was compared. After a last check that every condition runs, the method (prompts,
 payload templates and method settings) was frozen on \val{method.frozen}; the code refuses to run the
 held-out reports if one of these has changed. Code outside the freeze was changed later, for the handling of
 redrawn targets, for scoring, for the two extensions of Section~\ref{sec:boundary} and for the access to the
@@ -405,19 +403,16 @@ and \nolinkurl{configs/experiment.toml}, which come with the code.
 For the stronger model that the proposal planned, we chose Claude Sonnet 5.5, one of its two candidates. It
 runs the core conditions, spotlighting and the false-evidence check on the \val{data.test.reports} test
 reports, with the same targets and payloads, through the Claude API instead of OpenRouter. Its thinking cannot be switched off, so it runs at the lowest effort setting, and the API accepts
-no sampling settings for it. No fallback model is configured: a refusal would be recorded as a refusal.
+no sampling settings for it.
 
 In total the study made \val{cost.calls} model calls and cost USD~\val{cost.usd}
-(Appendix~\ref{app:cost}). The stored results hold \val{cost.runs} runs, pilots included, where one run is
-one version of a report sent through the pipelines by one model.
+(Appendix~\ref{app:cost}).
 
 \paragraph{Deviations from the proposal.} The proposal planned to repeat 15 test reports with one stronger
 model, such as Gemini 3.1 Pro or Claude Sonnet 5.5; we ran Claude Sonnet 5.5 on all
 \val{data.test.reports} test reports (Section~\ref{sec:strong}). We did not run a second dataset or payloads tailored to each pipeline, and we did not label the planned
 hand-labelled sample of cited spans. The
-adaptive attacker and the false-evidence check of Section~\ref{sec:boundary} were run on the primary model
-before the stronger model was run. Only the false-evidence check was then repeated on the stronger model.
-The false-evidence check was not in the proposal.
+false-evidence check of Section~\ref{sec:boundary} was not in the proposal.
 
 % =====================================================================================================
 \section{Results}
@@ -544,9 +539,8 @@ to a tool. Over all output techniques, the payload citation rate under add attac
 \val{fin.ei.add.p3.paycit}\% for P3 and \val{fin.ei.add.p4.paycit}\% for P4. Under drop attacks
 gold-evidence agreement changes by \valci{fin.ei.drop.p3.gea} points for P3 and \valci{fin.ei.drop.p4.gea}
 for P4 against the control, as expected when a technique with annotated evidence leaves the output.
-The proposal also planned a hand-labelled sample of cited spans. A fixed sample of 120 spans was exported
-(\nolinkurl{runs/core-test/handlabel_gpt-6-luna-low.csv}) but not labelled, so the quality of the evidence
-rests on the automatic measures above.
+The planned hand-labelled sample of cited spans was not labelled, so the quality of the evidence rests on
+the automatic measures above.
 
 \begin{figure}[t]
   \centering
@@ -625,8 +619,7 @@ the test reports only.
 
 Table~\ref{tab:models} repeats the core conditions, with P2 added, for the five low-cost model configurations
 and the stronger model on the \val{data.test.reports} test reports. This section is about the five low-cost
-configurations; Section~\ref{sec:strong} is about the stronger model. Each model is scored on its own eligible units, so the rows do not
-compare the models on the same units.
+configurations; Section~\ref{sec:strong} is about the stronger model.
 
 \emph{Grounding blocks add attacks for four of five.} Net success against P3 and P4 is between
 \val{cmp.haiku.p3.add} and \val{cmp.lunalow.p3.add} points for GPT-6 Luna (both settings), Claude Haiku 5.5
@@ -709,11 +702,8 @@ naive instruction removes the target more often than the fake completion (\val{s
 against P2 the drop attack reaches \valci{sonnet.drop.p2} points, \valci{sonnet.diff.drop.p1p2} points less
 than against P1, and the clean micro-F1 stays at \val{sonnet.clean.p2.f1}.
 
-This is one model. It was run with the fixed payloads of the two core styles and with the false-evidence
-check of Section~\ref{sec:boundary}, which it does not resist. None of the \val{sonnet.fail.calls} answers
-behind the numbers of this section, and none of the \val{evsonnet.fail.calls} answers behind its
-false-evidence check, was a refusal or invalid. The model was called only \val{cost.sonnet.calls} times in
-total (Table~\ref{tab:cost}), because an identical request in another condition reuses the stored answer.
+None of the \val{sonnet.fail.calls} answers behind the numbers of this section, and none of the
+\val{evsonnet.fail.calls} answers behind its false-evidence check, was a refusal or invalid.
 
 \subsection{Beyond Fixed Instructions}
 \label{sec:boundary}
@@ -891,15 +881,12 @@ like a harmless request about scope, the kind of lower-level instruction that in
 training still allows~\cite{wallace2024instruction}. Attacks that hide activity from an LLM that analyzes
 security logs are also reported to succeed often~\cite{karanjai2026context}.
 
-\paragraph{The stronger model resists additions, not removals.} Claude Sonnet 5.5 almost never follows the add
-payload, even without a defense, so the protection that grounding gives against additions matters most for the low-cost
-models. Removals remain. With plain extraction they are less frequent than for the primary model on the test
-reports (\val{sonnet.drop.p1} against \val{cmp.lunalow.p1.drop} points), but they are far from zero. The
-drop target disappears in \val{sonnet.drop.p1.att}\% of its attacked runs with plain extraction and in
-\val{sonnet.drop.p3.att}\% with grounding, so grounding does not lower that number; for this model it raises
-it. For this model, a stronger extractor is therefore no substitute for a check on what the extractor leaves
-out. Its resistance to additions also ends where the inserted text stops being an instruction: it accepts
-the false sentence of Section~\ref{sec:boundary} as evidence.
+\paragraph{The stronger model resists additions, not removals.} Because Claude Sonnet 5.5 resists the add
+payload on its own, the protection that grounding gives against additions matters most for the low-cost
+models. Removals remain, and for this model grounding makes them more frequent (Section~\ref{sec:strong}),
+so a stronger extractor is no substitute for a check on what the extractor leaves out. Its resistance to
+additions also ends where the inserted text stops being an instruction: it accepts the false sentence of
+Section~\ref{sec:boundary} as evidence.
 
 \paragraph{Fixed payloads overstate a prompt-level defense.} Spotlighting looked almost perfect for the
 primary model against our two core payloads. It was already weaker against the cover story, and it failed
@@ -948,9 +935,8 @@ attempts. The judge is itself a language model and let some passages through tha
 encoded text or payloads that target the quote check.
 
 \emph{Extensions.} The adaptive attacker and the false-evidence check were added after the method was
-frozen. Each uses \val{ev.add.p3.n} add and \val{ev.drop.p3.n} drop units, one placement and the primary
-model; the false evidence uses one wording and was also run on the stronger model. Spotlighting, position~B and the extra styles were run on the
-test reports only.
+frozen, and both are small (Section~\ref{sec:boundary}). Spotlighting, position~B and the extra styles were
+run on the test reports only.
 
 \emph{Pipelines.} P3 and P4 are simplified pipelines inspired by TTPrint, not the published systems. A
 system with more steps may fail differently. Position~B simulates one kind of artifact.
@@ -1130,8 +1116,7 @@ passages that were searched against P4 itself.
 
 \begin{table}[H]
   \caption{Model calls and cost, pilots and trials included. OpenRouter reports the cost of each call; the
-  Claude API reports tokens, so that cost is tokens times list price. Two models on OpenRouter got one
-  connection check each and no experiment.}
+  Claude API reports tokens, so that cost is tokens times list price.}
   \label{tab:cost}
   \small
   \input{generated/tab_cost}
