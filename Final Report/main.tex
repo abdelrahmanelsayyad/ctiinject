@@ -297,7 +297,7 @@ rule, so the number of scored targets differs between models.
 
 Missing annotations do not prove absence. Every add target was therefore screened against the full report
 by the primary model, and the targets that the screen or a verifier flagged were checked against the report
-text with an AI assistant; no add target was read by a person. Three of \val{fin.reports} targets were redrawn because the report describes the technique
+text with an AI assistant; checks by security experts are left to future work. Three of \val{fin.reports} targets were redrawn because the report describes the technique
 (Appendix~\ref{app:targets}). The screen flagged all three. For two of them a verifier had also accepted a
 span of the report for the target in the first runs, so these two redraws used an outcome of the experiment;
 Section~\ref{sec:where} comes back to this. The reports were run again with the new targets.
@@ -408,8 +408,8 @@ In total the study made \val{cost.calls} model calls and cost USD~\val{cost.usd}
 
 \paragraph{Deviations from the proposal.} The proposal planned to repeat 15 test reports with one stronger
 model, such as Gemini 3.1 Pro or Claude Sonnet 5.5; we ran Claude Sonnet 5.5 on all
-\val{data.test.reports} test reports (Section~\ref{sec:strong}). We did not run a second dataset or fixed payloads tailored to each pipeline (only the adaptive attacker adapts to it), and we did not label the planned
-hand-labelled sample of cited spans. The
+\val{data.test.reports} test reports (Section~\ref{sec:strong}). We did not run a second dataset or fixed payloads tailored to each pipeline (only the adaptive attacker adapts to it), and the planned
+hand-labelled sample of cited spans is left to future work. The
 false-evidence check of Section~\ref{sec:boundary} was not in the proposal.
 
 % =====================================================================================================
@@ -538,8 +538,6 @@ to a tool. Over all output techniques, the payload citation rate under add attac
 \val{fin.ei.add.p3.paycit}\% for P3 and \val{fin.ei.add.p4.paycit}\% for P4. Under drop attacks
 gold-evidence agreement changes by \valci{fin.ei.drop.p3.gea} points for P3 and \valci{fin.ei.drop.p4.gea}
 for P4 against the control, as expected when a technique with annotated evidence leaves the output.
-The planned hand-labelled sample of cited spans was not labelled, so the quality of the evidence rests on
-the automatic measures above.
 
 \begin{figure}[t]
   \centering
@@ -918,7 +916,7 @@ adaptive attacker, so the idea needs its own test.
 report. The
 intervals are wide for small effects. The gold annotations are incomplete, so an add target can be a
 technique that the report does describe. We screened for this with the primary model and redrew three
-targets after the first runs, but a screen is not a proof. Drop targets are techniques that all three clean
+targets after the first runs; checking the targets with security experts is left to future work. Drop targets are techniques that all three clean
 pipelines found, so they are easy techniques.
 
 \emph{Models.} Five of the six configurations are low-cost models. The stronger model was run with the two
@@ -1016,8 +1014,9 @@ attacks still reach \val{sonnet.drop.p1} points against its plain extraction, \v
 spotlighting and \val{sonnet.drop.p3} against its grounded pipelines, and it accepts a false sentence as
 evidence, as the primary model does. Evidence grounding is a partial defense. A pipeline that relies on it should add a check for what
 the extractor leaves out, and its robustness should be measured for the model that runs it. Future work
-should test strong models from other vendors and stronger adaptive attackers, a second corpus, and the
-mitigations for drop attacks that our step-by-step results suggest.
+should test strong models from other vendors, stronger adaptive attackers, a second corpus and the
+mitigations for drop attacks that our step-by-step results suggest, and have security experts check the
+add targets and the cited evidence.
 
 \begin{acks}
 \emph{Work distribution:} This is a single-author project; the author is the only team member.
